@@ -37,7 +37,7 @@ class RuntimeAdapterContractTests(unittest.TestCase):
         self.assertTrue(manifest_path.is_file())
         manifest = json.loads(manifest_path.read_text())
         self.assertEqual(manifest["name"], "pwdev-glpi")
-        self.assertEqual(manifest["version"], "1.3.0")
+        self.assertEqual(manifest["version"], "1.4.0")
         self.assertEqual(manifest["skills"], "./skills/")
         self.assertEqual(manifest["mcpServers"], "./.mcp.json")
 
@@ -84,7 +84,7 @@ class RuntimeAdapterContractTests(unittest.TestCase):
     def test_hermes_manifest_and_bootstrap_register_glpi(self):
         manifest = (PLUGIN / ".hermes-plugin" / "plugin.yaml").read_text()
         self.assertIn("name: pwdev-glpi", manifest)
-        self.assertIn("version: 1.3.0", manifest)
+        self.assertIn("version: 1.4.0", manifest)
         self.assertIn("- pre_llm_call", manifest)
         ctx = HermesContext()
         load(HERMES_INIT).register(ctx)
