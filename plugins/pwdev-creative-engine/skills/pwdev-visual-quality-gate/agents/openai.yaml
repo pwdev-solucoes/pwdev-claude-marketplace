@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Visual Quality Gate"
+  short_description: "Run quality gates Q01 to Q14 with evidence"
+  default_prompt: "Use $pwdev-visual-quality-gate to validate the current run."

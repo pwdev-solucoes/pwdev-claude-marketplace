@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "profile",
+    "fps",
+    "width",
+    "height",
+    "durationSeconds",
+    "remotionLicenseAccepted"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "profile": {
+      "enum": [
+        "product",
+        "institutional",
+        "data",
+        "typography",
+        "social"
+      ]
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 240,
+      "maximum": 3840,
+      "multipleOf": 2
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 240,
+      "maximum": 3840,
+      "multipleOf": 2
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 60
+    },
+    "remotionLicenseAccepted": {
+      "type": "boolean"
+    }
+  }
+}

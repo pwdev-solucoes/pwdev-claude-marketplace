@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Vue Engineering"
+  short_description: "Implement pages in Laravel, Vue 3 and Tailwind"
+  default_prompt: "Use $pwdev-vue-engineering to implement the next issue of the plan."

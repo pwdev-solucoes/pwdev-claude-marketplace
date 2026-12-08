@@ -1,0 +1,19 @@
+# Perfil GovTech: localizar serviços e informação pública.
+id: govtech
+priority: Localizar serviços e informação pública
+direction: Busca, transparência, linguagem simples, navegação por teclado; GOV.BR e eMAG como referências quando pertinentes
+reference: references/perfis/govtech.md
+motion:
+  microinteractions: feedback-only
+  scroll: none
+  autoplayVideo: none
+  parallax: none
+assets:
+  generatedPeople: forbidden
+  generatedPhotoreal: forbidden
+providers:
+  structure: consistency-first
+  conception: density-first
+gates:
+  Q07: required
+  Q11: required

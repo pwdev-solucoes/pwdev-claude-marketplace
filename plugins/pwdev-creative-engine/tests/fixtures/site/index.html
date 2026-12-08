@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prefeitura Exemplo — Serviços</title>
+  <meta name="description" content="Encontre os serviços da Prefeitura Exemplo.">
+  <style>
+    :root { --motion-duration-base: 200ms; }
+    body { margin: 0; font-family: system-ui, sans-serif; color: #102a43; background: #fff; }
+    header, main, footer { max-width: 960px; margin: 0 auto; padding: 16px; }
+    a { color: #1d4ed8; }
+    .card { opacity: 0; transform: translateY(8px); animation: entra var(--motion-duration-base) ease-out forwards; }
+    @keyframes entra { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card { animation: none; opacity: 1; transform: none; } }
+    button { min-height: 44px; padding: 8px 16px; background: #1d4ed8; color: #fff; border: 0; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header><a href="/">Prefeitura Exemplo</a></header>
+  <main>
+    <h1>Serviços ao cidadão</h1>
+    <section class="card">
+      <h2>Emitir certidão</h2>
+      <p>Peça a certidão negativa de débitos pela internet.</p>
+      <button type="button">Emitir certidão</button>
+    </section>
+    <label for="busca">Buscar serviço</label>
+    <input id="busca" type="search" name="q">
+  </main>
+  <footer><p>Rua Exemplo, 100</p></footer>
+</body>
+</html>

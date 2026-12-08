@@ -20,10 +20,11 @@ Restart the runtime after installation. Read each plugin README for its setup an
 | Spec-driven development | [pwdev-power](./plugins/pwdev-power/), [pwdev-flow](./plugins/pwdev-flow/), [sdd-composy](./plugins/sdd-composy/) |
 | Coding and delegation | [pwdev-code](./plugins/pwdev-code/), [pwdev-feat](./plugins/pwdev-feat/), [pwdev-hermes-orca](./plugins/pwdev-hermes-orca/) |
 | Requirements and UI/UX | [pwdev-prd](./plugins/pwdev-prd/), [pwdev-uiux](./plugins/pwdev-uiux/) |
+| Creative direction and web design | [pwdev-creative-engine](./plugins/pwdev-creative-engine/) |
 | Quality assurance | [pwdev-qa](./plugins/pwdev-qa/) |
 | Skill engineering | [pwdev-skills](./plugins/pwdev-skills/) |
 | Copy and social content | [pwdev-copy](./plugins/pwdev-copy/), [pwdev-social-media](./plugins/pwdev-social-media/) |
-| Media: models, providers, cost and video editing | [pwdev-media](./plugins/pwdev-media/), [pwdev-video-hyperframes](./plugins/pwdev-video-hyperframes/), [pwdev-video-remotion](./plugins/pwdev-video-remotion/), [pwdev-video-tutorial](./plugins/pwdev-video-tutorial/) |
+| Media: models, providers, cost and video editing | [pwdev-media](./plugins/pwdev-media/), [pwdev-video-hyperframes](./plugins/pwdev-video-hyperframes/), [pwdev-video-remotion](./plugins/pwdev-video-remotion/), [pwdev-video-tutorial](./plugins/pwdev-video-tutorial/), [pwdev-motion-engine](./plugins/pwdev-motion-engine/) |
 | Visual planning | [pwdev-excalidraw](./plugins/pwdev-excalidraw/) |
 | Documentation sites | [pwdev-fumadocs](./plugins/pwdev-fumadocs/) |
 | DevOps and operations | [pwdev-devops](./plugins/pwdev-devops/) |
@@ -78,6 +79,8 @@ Commands: `/pwdev-flow:init`, `/pwdev-flow:discover`, `/pwdev-flow:design`,
 | [**pwdev-video-hyperframes**](./plugins/pwdev-video-hyperframes/) | Talking-video editing by conversation with HyperFrames for Claude Code, Codex and Hermes Agent — cut by the waveform (no breaths, last good take), word-timed captions, zooms, safe-zone texts, custom scenes with the official HyperFrames skills, music and effects, studio sample and render quality gate | 0.2.0 | Apache-2.0 |
 | [**pwdev-video-remotion**](./plugins/pwdev-video-remotion/) | Talking-video editing by conversation with Remotion (React) for Claude Code, Codex and Hermes Agent — same flow and projeto.json as pwdev-video-hyperframes: cut by the waveform, word-timed captions, zooms, custom React scenes, music, Remotion Studio, render quality gate and a Remotion license check | 0.2.0 | Apache-2.0 |
 | [**pwdev-video-tutorial**](./plugins/pwdev-video-tutorial/) | Explainer and tutorial videos of software systems for Claude Code, Codex and Hermes Agent — code scan plus live navigation with playwright-cli, system map, video roadmap, storytelling scripts, free local pt-BR narration, screen recording with blurred personal data, assembly with captions and click zoom, text tutorial | 0.1.0 | Apache-2.0 |
+| [**pwdev-motion-engine**](./plugins/pwdev-motion-engine/) | Local 10–60 s motion design productions for Claude Code and Codex — brief, script, frame-accurate storyboard, animatic, preview and master with Remotion, FFmpeg QA, captions and human approvals bound to each artifact's hash | 0.1.0 | Apache-2.0 |
+| [**pwdev-creative-engine**](./plugins/pwdev-creative-engine/) | Creative direction and web engineering for Claude Code, Codex and Hermes Agent — briefing, PRD, reference study, direction, design system, visual assets generated through Codex (codex exec + $imagegen) with per-stage approval, motion budgets per profile, Vue/Laravel/Tailwind implementation, evidence-backed quality gates; institutional, GovTech, HealthTech, SaaS and landing-page profiles | 0.3.2 | Apache-2.0 |
 | [**pwdev-statusline**](./plugins/pwdev-statusline/) | Rich terminal status line — dynamic colors, formatted tokens, fully configurable | 1.1.0 | Apache-2.0 |
 | [**pwdev-mods**](./plugins/pwdev-mods/) | Claude Code mod — management pane for subagents (monitor, stop, spawn), tokens, cost and daily history | 0.1.0 | Apache-2.0 |
 
@@ -559,6 +562,46 @@ Portable: eight `vtut-*` skills run on Claude Code, Codex and Hermes Agent; need
 
 See the [full plugin documentation](./plugins/pwdev-video-tutorial/README.md).
 
+### pwdev-motion-engine
+
+**Local motion design productions** from 10 to 60 seconds: the agent writes the brief and the script,
+lays out a frame-accurate storyboard, renders an animatic, a preview and the master with Remotion, and
+checks each render with FFmpeg (codec, resolution, FPS, frame count, contact sheets). Every approval is
+bound to the SHA-256 of the artifact; an edit invalidates the later stages.
+
+```
+brief ─▶ script ─▶ storyboard ─▶ animatic ─▶ build ─▶ preview ─▶ QA ─▶ master ─▶ export
+```
+
+Claude Code and Codex; needs Node 22.18+, FFmpeg, a local Chrome or Chromium and Remotion installed in
+the production folder.
+
+**Ships:** no commands · 13 skills · no MCP server · no subagents
+
+See the [full plugin documentation](./plugins/pwdev-motion-engine/README.md).
+
+### pwdev-creative-engine
+
+**Creative direction and web engineering for websites**: the agent interviews and writes the PRD,
+studies authorized references, sets the creative direction and design system, plans the visual
+assets and generates the raster ones through the Codex CLI (`codex exec` + `$imagegen`, gpt-image-2)
+only after the plan is approved, specifies motion within the profile budget, implements in the
+existing stack and validates with quality gates that never report a missing result as passed.
+External design skills (Hallmark, Taste, Impeccable, GSAP, Motion, HyperFrames) are used only after
+review in the provider lock; `provedores atualizar` downloads new revisions into quarantine without
+running them and regenerates an inventory of what each one ships and what changed.
+
+```
+briefing ─▶ research ─▶ direction ─▶ assets (Codex) ─▶ design system ─▶ motion ─▶ build ─▶ gates ─▶ review
+```
+
+Portable: eleven `pwdev-*` skills run on Claude Code, Codex and Hermes Agent; self-contained, with a
+dependency-free Node CLI; image generation needs the Codex CLI.
+
+**Ships:** 9 commands · 11 skills · no MCP server · no subagents
+
+See the [full plugin documentation](./plugins/pwdev-creative-engine/README.md).
+
 ### pwdev-statusline
 
 Rich terminal **status line** for Claude Code. Displays model, git branch, context usage, rate limits, and token counts in a colorful single-line bar — every segment toggleable.
@@ -690,6 +733,12 @@ claude plugin install pwdev-video-remotion@pwdev-claude-marketplace
 
 # Tutorial and explainer videos of software systems (playwright-cli; needs pwdev-media and pwdev-video-hyperframes)
 claude plugin install pwdev-video-tutorial@pwdev-claude-marketplace
+
+# Local motion design videos with Remotion, storyboard approvals and FFmpeg QA — also Codex
+claude plugin install pwdev-motion-engine@pwdev-claude-marketplace
+
+# Creative direction and web engineering, images through the Codex CLI — also Codex and Hermes
+claude plugin install pwdev-creative-engine@pwdev-claude-marketplace
 ```
 
 Install only the plugins you need. Each one works independently.
@@ -820,6 +869,8 @@ claude plugin install pwdev-media@pwdev-claude-marketplace
 claude plugin install pwdev-video-hyperframes@pwdev-claude-marketplace
 claude plugin install pwdev-video-remotion@pwdev-claude-marketplace
 claude plugin install pwdev-video-tutorial@pwdev-claude-marketplace
+claude plugin install pwdev-motion-engine@pwdev-claude-marketplace
+claude plugin install pwdev-creative-engine@pwdev-claude-marketplace
 claude plugin install pwdev-mods@pwdev-claude-marketplace
 claude plugin install pwdev-statusline@pwdev-claude-marketplace
 ```

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace/plugins/pwdev-creative-engine/schemas/profile.schema.json",
+  "title": "PWDEV Creative Engine — perfil de projeto (profiles/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "priority", "direction", "reference", "motion", "assets", "providers", "gates"],
+  "properties": {
+    "id": { "enum": ["institutional", "govtech", "healthtech", "saas", "landing-page"] },
+    "priority": { "type": "string", "minLength": 1 },
+    "direction": { "type": "string", "minLength": 1 },
+    "reference": { "type": ["string", "null"], "pattern": "^references/perfis/[a-z-]+\\.md$" },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["microinteractions", "scroll", "autoplayVideo", "parallax"],
+      "properties": {
+        "microinteractions": { "enum": ["full", "feedback-only"] },
+        "scroll": { "enum": ["none", "single-entry", "full"] },
+        "autoplayVideo": { "enum": ["none", "hero-muted", "demo-muted", "full-muted"] },
+        "parallax": { "enum": ["none", "light", "full"] }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedPeople", "generatedPhotoreal"],
+      "properties": {
+        "generatedPeople": { "enum": ["forbidden", "labeled"] },
+        "generatedPhotoreal": { "enum": ["forbidden", "labeled"] }
+      }
+    },
+    "providers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structure", "conception"],
+      "properties": {
+        "structure": { "enum": ["variety-allowed", "consistency-first"] },
+        "conception": { "enum": ["allowed", "density-first"] }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Q07": { "enum": ["required", "profile-dependent"] },
+        "Q11": { "enum": ["required", "profile-dependent"] }
+      }
+    }
+  }
+}

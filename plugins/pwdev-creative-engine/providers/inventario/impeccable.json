@@ -1,0 +1,1189 @@
+{
+  "previousRevision": null,
+  "inventory": {
+    "schemaVersion": 1,
+    "scannerVersion": 3,
+    "id": "impeccable",
+    "repository": "https://github.com/pbakaus/impeccable",
+    "skillName": "impeccable",
+    "revision": "d94baf8aebc4a470f0e81cddcb0795d7bf4b76a8",
+    "treeSha256": "8367732dc56c42a7c205013c33d88bca5d91f51cf430caa57254401e18543b9e",
+    "commitDate": "2026-12-07T14:34:26+05:00",
+    "commitSubject": "Fix: Claude Code plugin hooks fail in PowerShell on Windows (Refs #1359) (#1903)",
+    "totals": {
+      "files": 5250,
+      "bytes": 100209905,
+      "nonShipped": 2979,
+      "symlinks": 0
+    },
+    "license": {
+      "file": "LICENSE",
+      "detected": "Apache-2.0",
+      "packageJson": "Apache-2.0",
+      "registry": "unknown"
+    },
+    "versions": {
+      "package.json": "4.13.1",
+      ".claude-plugin/plugin.json": "4.13.1",
+      "ENGINE_VERSION": "0.1.35",
+      "cursor-plugin/.cursor-plugin/plugin.json": "4.13.1",
+      "plugin/.claude-plugin/plugin.json": "4.13.1"
+    },
+    "skills": [
+      {
+        "name": "impeccable",
+        "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 23,
+        "variants": 23,
+        "paths": [
+          ".agent/skills/impeccable/SKILL.md",
+          ".agents/skills/impeccable/SKILL.md",
+          ".claude/skills/impeccable/SKILL.md",
+          ".cursor/skills/impeccable/SKILL.md",
+          ".devin/skills/impeccable/SKILL.md",
+          ".dsh/skills/impeccable/SKILL.md",
+          ".gemini/skills/impeccable/SKILL.md",
+          ".github/skills/impeccable/SKILL.md",
+          ".grok/skills/impeccable/SKILL.md",
+          ".hermes/skills/impeccable/SKILL.md",
+          ".kiro/skills/impeccable/SKILL.md",
+          ".omp/skills/impeccable/SKILL.md",
+          ".opencode/skills/impeccable/SKILL.md",
+          ".pi/skills/impeccable/SKILL.md",
+          ".qoder/skills/impeccable/SKILL.md",
+          ".rovodev/skills/impeccable/SKILL.md",
+          ".trae-cn/skills/impeccable/SKILL.md",
+          ".trae/skills/impeccable/SKILL.md",
+          ".veto/skills/impeccable/SKILL.md",
+          ".vibe/skills/impeccable/SKILL.md",
+          "cursor-plugin/skills/impeccable/SKILL.md",
+          "plugin/skills/impeccable/SKILL.md",
+          "workspace/custom-skills/impeccable/SKILL.md"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "name": "impeccable",
+        "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 1,
+        "variants": 1,
+        "paths": [
+          ".opencode/commands/impeccable.md"
+        ]
+      }
+    ],
+    "agents": [
+      {
+        "name": "impeccable-asset-producer",
+        "description": "Produces clean reusable raster assets from approved Impeccable mock references without redesigning the direction.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 7,
+        "variants": 7,
+        "paths": [
+          ".claude/agents/impeccable-asset-producer.md",
+          ".cursor/agents/impeccable-asset-producer.md",
+          ".github/agents/impeccable-asset-producer.agent.md",
+          ".grok/agents/impeccable-asset-producer.md",
+          "cursor-plugin/agents/impeccable-asset-producer.md",
+          "plugin/agents/impeccable-asset-producer.md",
+          "skill/agents/impeccable-asset-producer.md"
+        ]
+      },
+      {
+        "name": "impeccable-documenter",
+        "description": "Records DESIGN.md and its sidecar from a finished Impeccable build, deriving the design system from the shipped artifact rather than from intentions.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 7,
+        "variants": 4,
+        "paths": [
+          ".claude/agents/impeccable-documenter.md",
+          ".cursor/agents/impeccable-documenter.md",
+          ".github/agents/impeccable-documenter.agent.md",
+          ".grok/agents/impeccable-documenter.md",
+          "cursor-plugin/agents/impeccable-documenter.md",
+          "plugin/agents/impeccable-documenter.md",
+          "skill/agents/impeccable-documenter.md"
+        ]
+      },
+      {
+        "name": "impeccable-finish-reviewer",
+        "description": "Reviews a finished Impeccable build against its direction contract, the approved comp, and the chosen world's quality bar, returning an ordered list of material fixes.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 7,
+        "variants": 5,
+        "paths": [
+          ".claude/agents/impeccable-finish-reviewer.md",
+          ".cursor/agents/impeccable-finish-reviewer.md",
+          ".github/agents/impeccable-finish-reviewer.agent.md",
+          ".grok/agents/impeccable-finish-reviewer.md",
+          "cursor-plugin/agents/impeccable-finish-reviewer.md",
+          "plugin/agents/impeccable-finish-reviewer.md",
+          "skill/agents/impeccable-finish-reviewer.md"
+        ]
+      },
+      {
+        "name": "impeccable-manual-edit-applier",
+        "description": "Applies leased Impeccable live manual copy-edit batches to source and returns canonical Apply results.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 7,
+        "variants": 4,
+        "paths": [
+          ".claude/agents/impeccable-manual-edit-applier.md",
+          ".cursor/agents/impeccable-manual-edit-applier.md",
+          ".github/agents/impeccable-manual-edit-applier.agent.md",
+          ".grok/agents/impeccable-manual-edit-applier.md",
+          "cursor-plugin/agents/impeccable-manual-edit-applier.md",
+          "plugin/agents/impeccable-manual-edit-applier.md",
+          "skill/agents/impeccable-manual-edit-applier.md"
+        ]
+      },
+      {
+        "name": "impeccable-motion-reviewer",
+        "description": "Reviews captured Impeccable motion for continuity, timing, craft, and reduced-motion behavior, returning evidence-cited material fixes.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 7,
+        "variants": 4,
+        "paths": [
+          ".claude/agents/impeccable-motion-reviewer.md",
+          ".cursor/agents/impeccable-motion-reviewer.md",
+          ".github/agents/impeccable-motion-reviewer.agent.md",
+          ".grok/agents/impeccable-motion-reviewer.md",
+          "cursor-plugin/agents/impeccable-motion-reviewer.md",
+          "plugin/agents/impeccable-motion-reviewer.md",
+          "skill/agents/impeccable-motion-reviewer.md"
+        ]
+      }
+    ],
+    "hooks": [
+      {
+        "events": [
+          "impeccable"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          ".agents/hooks.json"
+        ]
+      },
+      {
+        "events": [
+          "PostToolUse",
+          "Stop"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          ".codex/hooks.json"
+        ]
+      },
+      {
+        "events": [
+          "postToolUse"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          ".cursor/hooks.json"
+        ]
+      },
+      {
+        "events": [
+          "postToolUse"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          ".github/hooks/impeccable.json"
+        ]
+      },
+      {
+        "events": [
+          "PostToolUse",
+          "Stop"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          ".grok/hooks/impeccable.json"
+        ]
+      },
+      {
+        "events": [
+          "(referência externa)"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          "cursor-plugin/.cursor-plugin/plugin.json"
+        ]
+      },
+      {
+        "events": [
+          "postToolUse"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          "cursor-plugin/hooks/hooks.json"
+        ]
+      },
+      {
+        "events": [
+          "PostToolUse",
+          "SessionStart",
+          "Stop"
+        ],
+        "frontmatter": false,
+        "copies": 1,
+        "paths": [
+          "plugin/hooks/hooks.json"
+        ]
+      }
+    ],
+    "lifecycleScripts": [],
+    "otherScripts": 40,
+    "dependencies": [
+      "@impeccable/cli-darwin-arm64",
+      "@impeccable/cli-darwin-x64",
+      "@impeccable/cli-linux-arm64",
+      "@impeccable/cli-linux-x64",
+      "@impeccable/cli-windows-x64"
+    ],
+    "devDependencies": 12,
+    "executables": {
+      "(shebang)": 24,
+      ".js": 210,
+      ".mjs": 36,
+      ".py": 2,
+      ".rs": 414,
+      ".sh": 2,
+      ".ts": 15
+    },
+    "hosts": [
+      {
+        "host": "impeccable.style",
+        "files": 48
+      },
+      {
+        "host": "github.com",
+        "files": 42
+      },
+      {
+        "host": "www.githubstatus.com",
+        "files": 26
+      },
+      {
+        "host": "api.impeccable-staging.style",
+        "files": 8
+      },
+      {
+        "host": "api.impeccable.style",
+        "files": 8
+      },
+      {
+        "host": "fonts.googleapis.com",
+        "files": 7
+      },
+      {
+        "host": "x.test",
+        "files": 5
+      },
+      {
+        "host": "evil.example",
+        "files": 4
+      },
+      {
+        "host": "example.test",
+        "files": 4
+      },
+      {
+        "host": "impeccable.reviews",
+        "files": 4
+      },
+      {
+        "host": "registry.npmjs.org",
+        "files": 4
+      },
+      {
+        "host": "api.github.com",
+        "files": 3
+      },
+      {
+        "host": "app.impeccable.style",
+        "files": 3
+      },
+      {
+        "host": "cdn.example.com",
+        "files": 3
+      },
+      {
+        "host": "docs.x.ai",
+        "files": 3
+      },
+      {
+        "host": "shop.example",
+        "files": 3
+      },
+      {
+        "host": "api.example.test",
+        "files": 2
+      },
+      {
+        "host": "api.openai.com",
+        "files": 2
+      },
+      {
+        "host": "api.staging.impeccable.style",
+        "files": 2
+      },
+      {
+        "host": "app.impeccable-staging.style",
+        "files": 2
+      },
+      {
+        "host": "app.localhost",
+        "files": 2
+      },
+      {
+        "host": "cards.test",
+        "files": 2
+      },
+      {
+        "host": "connect.facebook.net",
+        "files": 2
+      },
+      {
+        "host": "cursor.com",
+        "files": 2
+      },
+      {
+        "host": "docs.github.com",
+        "files": 2
+      },
+      {
+        "host": "fonts.gstatic.com",
+        "files": 2
+      },
+      {
+        "host": "react.dev",
+        "files": 2
+      },
+      {
+        "host": "reactjs.org",
+        "files": 2
+      },
+      {
+        "host": "tidy.example",
+        "files": 2
+      },
+      {
+        "host": "www.googletagmanager.com",
+        "files": 2
+      },
+      {
+        "host": "0177.0.0.1",
+        "files": 1
+      },
+      {
+        "host": "0x7f.0.0.1",
+        "files": 1
+      },
+      {
+        "host": "10.1.2.3",
+        "files": 1
+      },
+      {
+        "host": "10.1.2.30",
+        "files": 1
+      },
+      {
+        "host": "10.255.255.1",
+        "files": 1
+      },
+      {
+        "host": "11.1.2.3",
+        "files": 1
+      },
+      {
+        "host": "127.0.0.2",
+        "files": 1
+      },
+      {
+        "host": "127.1",
+        "files": 1
+      },
+      {
+        "host": "127.example.com",
+        "files": 1
+      },
+      {
+        "host": "169.254.169.254",
+        "files": 1
+      },
+      {
+        "host": "a.b",
+        "files": 1
+      },
+      {
+        "host": "a.example",
+        "files": 1
+      },
+      {
+        "host": "a.test",
+        "files": 1
+      },
+      {
+        "host": "acme.dev",
+        "files": 1
+      },
+      {
+        "host": "acme.github.io",
+        "files": 1
+      },
+      {
+        "host": "ads.example",
+        "files": 1
+      },
+      {
+        "host": "anymind360.com",
+        "files": 1
+      },
+      {
+        "host": "api.example",
+        "files": 1
+      },
+      {
+        "host": "api.impeccable.style.evil.test",
+        "files": 1
+      },
+      {
+        "host": "api.localhost",
+        "files": 1
+      },
+      {
+        "host": "api.localhost.example",
+        "files": 1
+      },
+      {
+        "host": "app.local",
+        "files": 1
+      },
+      {
+        "host": "arbiproseller-app.vercel.app",
+        "files": 1
+      },
+      {
+        "host": "asset.chase.com",
+        "files": 1
+      },
+      {
+        "host": "astaroam.com",
+        "files": 1
+      },
+      {
+        "host": "attacker.example",
+        "files": 1
+      },
+      {
+        "host": "bad.test",
+        "files": 1
+      },
+      {
+        "host": "bistro.example",
+        "files": 1
+      },
+      {
+        "host": "blog.example",
+        "files": 1
+      },
+      {
+        "host": "cards.example.xn--p1ai",
+        "files": 1
+      },
+      {
+        "host": "cdn.cookielaw.org",
+        "files": 1
+      },
+      {
+        "host": "cdn.example",
+        "files": 1
+      },
+      {
+        "host": "cdn.example.123",
+        "files": 1
+      },
+      {
+        "host": "cdn.notvector.co",
+        "files": 1
+      },
+      {
+        "host": "cdn.vector.co",
+        "files": 1
+      },
+      {
+        "host": "cloudflare-dns.com",
+        "files": 1
+      },
+      {
+        "host": "cmp-consent-tool.privacymanager.io",
+        "files": 1
+      },
+      {
+        "host": "co-trip.jp",
+        "files": 1
+      },
+      {
+        "host": "consent.google",
+        "files": 1
+      },
+      {
+        "host": "consent.youtube",
+        "files": 1
+      },
+      {
+        "host": "consent.youtube.com",
+        "files": 1
+      },
+      {
+        "host": "db.internal",
+        "files": 1
+      },
+      {
+        "host": "developers.openai.com",
+        "files": 1
+      },
+      {
+        "host": "docs.example.com",
+        "files": 1
+      },
+      {
+        "host": "docs.oasis-open.org",
+        "files": 1
+      },
+      {
+        "host": "donckelektro.nl",
+        "files": 1
+      },
+      {
+        "host": "e.example",
+        "files": 1
+      },
+      {
+        "host": "elsewhere.example",
+        "files": 1
+      },
+      {
+        "host": "elsewhere.test",
+        "files": 1
+      },
+      {
+        "host": "fonts.google.com",
+        "files": 1
+      },
+      {
+        "host": "gdpr-legal-cookie.myshopify.com",
+        "files": 1
+      },
+      {
+        "host": "git.example.com",
+        "files": 1
+      },
+      {
+        "host": "github.com.evil.test",
+        "files": 1
+      },
+      {
+        "host": "gitlab.com",
+        "files": 1
+      },
+      {
+        "host": "glowcase.app",
+        "files": 1
+      },
+      {
+        "host": "goo.gl",
+        "files": 1
+      },
+      {
+        "host": "gpu.lan",
+        "files": 1
+      },
+      {
+        "host": "host.com",
+        "files": 1
+      },
+      {
+        "host": "i.invalid",
+        "files": 1
+      },
+      {
+        "host": "impeccable-staging.style",
+        "files": 1
+      },
+      {
+        "host": "impeccable.style.evil.example",
+        "files": 1
+      },
+      {
+        "host": "impeccable.style.evil.test",
+        "files": 1
+      },
+      {
+        "host": "js.nagich.co.il",
+        "files": 1
+      },
+      {
+        "host": "kiln.dev",
+        "files": 1
+      },
+      {
+        "host": "ledgerly.example",
+        "files": 1
+      },
+      {
+        "host": "linear.app",
+        "files": 1
+      },
+      {
+        "host": "localhost.example.com",
+        "files": 1
+      },
+      {
+        "host": "medlineplus.gov",
+        "files": 1
+      },
+      {
+        "host": "mozilla.org",
+        "files": 1
+      },
+      {
+        "host": "netlify.com",
+        "files": 1
+      },
+      {
+        "host": "notgoogletagmanager.com",
+        "files": 1
+      },
+      {
+        "host": "notopenai.com",
+        "files": 1
+      },
+      {
+        "host": "npm.acme.dev",
+        "files": 1
+      },
+      {
+        "host": "npm.corp",
+        "files": 1
+      },
+      {
+        "host": "npm.internal.example",
+        "files": 1
+      },
+      {
+        "host": "oat-milk-deals.example",
+        "files": 1
+      },
+      {
+        "host": "openai.com",
+        "files": 1
+      },
+      {
+        "host": "optical.test",
+        "files": 1
+      },
+      {
+        "host": "other.com",
+        "files": 1
+      },
+      {
+        "host": "other.example",
+        "files": 1
+      },
+      {
+        "host": "outreign.io",
+        "files": 1
+      },
+      {
+        "host": "policies.google.com",
+        "files": 1
+      },
+      {
+        "host": "policy.medium.com",
+        "files": 1
+      },
+      {
+        "host": "preview.example.com",
+        "files": 1
+      },
+      {
+        "host": "preview.example.dev",
+        "files": 1
+      },
+      {
+        "host": "printer.local",
+        "files": 1
+      },
+      {
+        "host": "proxy-test.invalid",
+        "files": 1
+      },
+      {
+        "host": "proxy.corp",
+        "files": 1
+      },
+      {
+        "host": "proxy.example",
+        "files": 1
+      },
+      {
+        "host": "release-assets.githubusercontent.com",
+        "files": 1
+      },
+      {
+        "host": "schlittermann.de",
+        "files": 1
+      },
+      {
+        "host": "securepubads.g.doubleclick.net",
+        "files": 1
+      },
+      {
+        "host": "shop.test",
+        "files": 1
+      },
+      {
+        "host": "tra.scds.pmdstatic.net",
+        "files": 1
+      },
+      {
+        "host": "unsafe.test",
+        "files": 1
+      },
+      {
+        "host": "validate.perfdrive.com",
+        "files": 1
+      },
+      {
+        "host": "web.archive.org",
+        "files": 1
+      },
+      {
+        "host": "www.acme.dev",
+        "files": 1
+      },
+      {
+        "host": "www.adm.com",
+        "files": 1
+      },
+      {
+        "host": "www.anthropic.com",
+        "files": 1
+      },
+      {
+        "host": "www.att.com",
+        "files": 1
+      },
+      {
+        "host": "www.context.dev",
+        "files": 1
+      },
+      {
+        "host": "www.cvs.com",
+        "files": 1
+      },
+      {
+        "host": "www.dailymotion.com",
+        "files": 1
+      },
+      {
+        "host": "www.jyes.com.tw",
+        "files": 1
+      },
+      {
+        "host": "www.nei.nih.gov",
+        "files": 1
+      },
+      {
+        "host": "www.netlify.com",
+        "files": 1
+      },
+      {
+        "host": "www.norc.org",
+        "files": 1
+      },
+      {
+        "host": "www.walmartcanada.ca",
+        "files": 1
+      },
+      {
+        "host": "x.example",
+        "files": 1
+      },
+      {
+        "host": "x.invalid",
+        "files": 1
+      }
+    ],
+    "envVars": [
+      {
+        "name": "CI_CHANGED_FILES",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "GITHUB_BASE_REF",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "GITHUB_EVENT_BEFORE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "GITHUB_EVENT_NAME",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "GITHUB_OUTPUT",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "GITHUB_REPOSITORY",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "GITHUB_SHA",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "HERMES_HOME",
+        "files": 2,
+        "sensitive": false
+      },
+      {
+        "name": "HOME",
+        "files": 4,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_ACCOUNT_URL",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_AGENTS_FAIL_AT",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_BIN",
+        "files": 2,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_BROWSER_SLOT_DIR",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_BUNDLE_ENGINE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_CACHE_ROOT",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_CAPTURE_CAPABILITY",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_COMPONENT_REVIEW_PENDING",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_COMPONENT_REVIEW_TOOL",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_DOWNLOAD_BASE",
+        "files": 5,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_EXTENSION_SKIP_BUNDLE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_FOUNDATIONS_GOLDEN",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_HOME",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_HOOK_DEPTH",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_HOOK_DISABLED",
+        "files": 2,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_MAX_CONCURRENT_BROWSERS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_PUBLIC_REPO",
+        "files": 5,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_RACE_ITERS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_RELEASE_CHECK_RETRY_MS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SELF",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SIGNING_KEY_REF",
+        "files": 1,
+        "sensitive": true
+      },
+      {
+        "name": "IMPECCABLE_SKIP_ENGINE_CHECK",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SKIP_ENGINE_SOURCE_CHECK",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SKIP_LEAK_CHECK",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SYNTAX_CWD",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SYNTAX_FILE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_SYNTAX_PLUGINS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_GIT_DEADLINE_MS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_LOOP_AS_BEFORE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_SIGKILL_SLOT_DIR",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_SLOT_CAP",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_SLOT_DIR",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_SLOT_HELPER_MODE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_SLOT_TIMEOUT_MS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TEST_WALL_CLOCK_MS",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_TRY_ROOT",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_VERIFY_BUNDLE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "IMPECCABLE_VERIFY_BUNDLE_VERSION",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "NODE_AUTH_TOKEN",
+        "files": 1,
+        "sensitive": true
+      },
+      {
+        "name": "NPM_REGISTRY",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "OP_ACCOUNT",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "PATH",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "PRISTINE_DIR",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "PUPPETEER_EXECUTABLE_PATH",
+        "files": 5,
+        "sensitive": false
+      },
+      {
+        "name": "SKILL_SIGNING_KEY",
+        "files": 1,
+        "sensitive": true
+      },
+      {
+        "name": "USERPROFILE",
+        "files": 3,
+        "sensitive": false
+      },
+      {
+        "name": "WASM_PACK",
+        "files": 1,
+        "sensitive": false
+      }
+    ],
+    "telemetry": [
+      {
+        "term": "analytics",
+        "files": 3,
+        "examples": [
+          "crates/core/src/third_party.rs",
+          "crates/distill/src/lib.rs",
+          "extension/walks/consent-rules.js"
+        ]
+      },
+      {
+        "term": "do_not_track",
+        "files": 2,
+        "examples": [
+          "scripts/launch-smoke.sh",
+          "scripts/staging-cli-e2e.sh"
+        ]
+      },
+      {
+        "term": "plausible",
+        "files": 4,
+        "examples": [
+          "crates/core/src/browser/page_checks.rs",
+          "crates/detect/src/cli.rs",
+          "crates/hook/src/before_edit.rs"
+        ]
+      },
+      {
+        "term": "sentry",
+        "files": 2,
+        "examples": [
+          "crates/cli/src/foundations/local.rs",
+          "crates/foundations-scan/src/lib.rs"
+        ]
+      },
+      {
+        "term": "telemetry",
+        "files": 20,
+        "examples": [
+          "crates/account/src/critiques.rs",
+          "crates/account/src/health.rs",
+          "crates/account/src/setup.rs"
+        ]
+      }
+    ],
+    "agentConfig": [
+      "crates/cli/src/agent_lines.rs",
+      "crates/cli/src/codex_session.rs",
+      "crates/cli/src/harness_catalog.rs",
+      "crates/cli/src/loop_connect.rs",
+      "crates/cli/src/switch_sync.rs",
+      "crates/common/src/fsx.rs",
+      "crates/context/src/context_cli.rs",
+      "crates/context/src/hook_markers.rs",
+      "crates/context/src/hook_wiring.rs",
+      "crates/context/src/staleness_deep.rs",
+      "crates/hook/src/admin.rs",
+      "crates/hook/src/hook_claim.rs",
+      "crates/skills/src/hook_manifest.rs",
+      "scripts/build.js",
+      "scripts/lib/cursor-plugin.js",
+      "scripts/lib/openai-plugin.js",
+      "scripts/lib/transformers/factory.js",
+      "scripts/lib/transformers/hooks.js",
+      "scripts/lib/transformers/providers.js",
+      "scripts/smoke-provider-hooks.mjs"
+    ],
+    "suspicious": []
+  }
+}

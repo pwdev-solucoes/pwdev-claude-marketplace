@@ -171,6 +171,30 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "pwdev-motion-engine",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pwdev-motion-engine"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "pwdev-creative-engine",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pwdev-creative-engine"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

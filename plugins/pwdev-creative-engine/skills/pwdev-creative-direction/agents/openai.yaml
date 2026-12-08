@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Creative Direction"
+  short_description: "Concept, voice, palette, typography and prototype"
+  default_prompt: "Use $pwdev-creative-direction to write the creative direction for the site."

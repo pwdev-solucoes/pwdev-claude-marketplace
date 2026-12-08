@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {"id": "hallmark", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "taste", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "impeccable", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "gsap", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "motion", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "hyperframes", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "remotion", "status": "pending-review", "revision": null, "treeSha256": null, "licenseReviewed": false, "adapterVersion": "0.1.0", "reviewedBy": null, "reviewedAt": null},
+    {"id": "codex", "status": "approved", "revision": null, "treeSha256": null, "licenseReviewed": true, "adapterVersion": "0.1.0", "reviewedBy": "Decisão de projeto: Codex CLI oficial na versão estável mais recente", "reviewedAt": "2026-12-07"}
+  ]
+}

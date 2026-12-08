@@ -1,0 +1,78 @@
+# Provedores externos que o plugin pode acionar. Nenhum é instalado ou executado pelo plugin:
+# a pessoa instala, a skill pwdev-design-governance revisa, e só então o lock passa a approved.
+# Fonte de verdade da revisão fixada: skills.lock.json. Inventário de cada revisão: providers/inventario/.
+schemaVersion: 1
+providers:
+  - id: hallmark
+    kind: skill
+    repository: https://github.com/nutlope/hallmark
+    skillName: hallmark
+    license: MIT
+    capabilities: [structure, structural-audit, redesign]
+    stages: [visual-architecture, structural-review]
+    requirements: [node>=18, chrome, puppeteer-core]
+    install: npx skills add nutlope/hallmark -g
+  - id: taste
+    kind: skill
+    repository: https://github.com/Leonxlnx/taste-skill
+    skillName: design-taste-frontend
+    license: MIT
+    capabilities: [conception, implementation]
+    stages: [conception]
+    requirements: [node>=22, chromium]
+    install: null
+  - id: impeccable
+    kind: skill
+    repository: https://github.com/pbakaus/impeccable
+    skillName: impeccable
+    license: Apache-2.0
+    capabilities: [direction, critique, refinement, audit]
+    stages: [direction, critique, refinement]
+    requirements: []
+    install: null
+  - id: gsap
+    kind: skill
+    repository: https://github.com/greensock/gsap-skills
+    skillName: gsap-core
+    license: unknown
+    capabilities: [motion-timeline, motion-scroll]
+    stages: [motion]
+    requirements: []
+    install: npx skills add https://github.com/greensock/gsap-skills
+  - id: motion
+    kind: skill
+    repository: https://github.com/motiondivision/ai-kit
+    skillName: motion
+    license: MIT
+    capabilities: [motion-declarative]
+    stages: [motion]
+    requirements: []
+    install: npx motion-ai
+  - id: hyperframes
+    kind: skill
+    repository: https://github.com/heygen-com/hyperframes
+    skillName: hyperframes
+    license: Apache-2.0
+    capabilities: [video-html]
+    stages: [motion]
+    requirements: [node>=22, ffmpeg]
+    install: npx skills add heygen-com/hyperframes
+  - id: remotion
+    kind: skill
+    repository: https://github.com/remotion-dev/skills
+    skillName: remotion-best-practices
+    license: MIT (skills); Remotion exige licença comercial conforme o porte da empresa
+    capabilities: [video-react]
+    stages: [motion]
+    requirements: [node>=18, ffmpeg]
+    install: npx skills add remotion-dev/skills
+  - id: codex
+    kind: tool
+    repository: https://github.com/openai/codex
+    skillName: imagegen
+    license: Apache-2.0
+    capabilities: [image-generation, image-edit]
+    stages: [assets]
+    requirements: [codex-login]
+    install: npm i -g @openai/codex@latest
+    versionPolicy: latest

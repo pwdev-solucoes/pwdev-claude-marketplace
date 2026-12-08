@@ -478,6 +478,42 @@
         "portable"
       ],
       "strict": true
+    },
+    {
+      "name": "pwdev-motion-engine",
+      "displayName": "PWDEV Motion Engine — Motion Design Local com Remotion",
+      "source": "./plugins/pwdev-motion-engine",
+      "description": "Produções de motion design locais de 10 a 60 segundos para Claude Code e Codex: briefing, roteiro, storyboard em frames, animatic, preview e master com Remotion, QA com FFmpeg e aprovações humanas presas ao hash de cada artefato.",
+      "category": "media",
+      "tags": [
+        "video",
+        "motion-design",
+        "remotion",
+        "storyboard",
+        "captions",
+        "ffmpeg",
+        "codex"
+      ],
+      "strict": true
+    },
+    {
+      "name": "pwdev-creative-engine",
+      "displayName": "PWDEV Creative Engine — Direção Criativa e Engenharia Web",
+      "source": "./plugins/pwdev-creative-engine",
+      "description": "Direção criativa e engenharia web para Claude Code, Codex e Hermes Agent: briefing, PRD, direção, design system, ativos visuais gerados pelo Codex (codex exec + $imagegen, gpt-image-2) com aprovação por etapa, motion com orçamento por perfil, implementação Vue/Laravel/Tailwind e quality gates com evidência — perfis institucional, GovTech, HealthTech, SaaS e landing page.",
+      "category": "design",
+      "tags": [
+        "web-design",
+        "creative-direction",
+        "design-system",
+        "image-generation",
+        "codex",
+        "motion",
+        "accessibility",
+        "hermes",
+        "portable"
+      ],
+      "strict": true
     }
   ]
 }

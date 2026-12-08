@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Design System"
+  short_description: "Tokens, states, contrast and Tailwind mapping"
+  default_prompt: "Use $pwdev-design-system to define the tokens and check contrast."

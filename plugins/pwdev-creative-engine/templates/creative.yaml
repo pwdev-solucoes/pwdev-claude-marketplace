@@ -1,0 +1,33 @@
+# PWDEV Creative Engine — configuração do projeto.
+# Campos omitidos usam os padrões do plugin (references/configuracao.md).
+schemaVersion: 1
+profile: institutional
+mode: create
+stack: auto
+locale: pt-BR
+providers:
+  structure: hallmark
+  conception: taste
+  critique: impeccable
+quality:
+  maxCorrectionCycles: 4
+  minimumScore: 85
+  viewports: [320, 390, 768, 1024, 1440]
+  accessibility: WCAG-2.2-AA
+  lighthousePerformance: 90
+permissions:
+  network: allowlist
+  deployment: false
+  externalUploads: false
+  dependencyChanges: approval-required
+assets:
+  imageEngine: codex-image
+  codexVersion: latest
+  draftVariations: 2
+  approval: per-stage
+  formats: [avif, webp]
+  widths: [480, 960, 1440, 1920]
+motion:
+  runtime: auto
+  video: hyperframes
+  autoplayMaxSeconds: 5

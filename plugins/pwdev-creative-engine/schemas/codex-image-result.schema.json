@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resposta final do Codex para uma geração de imagem",
+  "description": "Passado em --output-schema. Formato estrito: todos os campos obrigatórios e nenhum campo extra. O motor usa a resposta só como pista; o arquivo em disco é o que vale.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["files", "notes"],
+  "properties": {
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "revisedPrompt"],
+        "properties": {
+          "path": { "type": "string" },
+          "revisedPrompt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,19 @@
+# Perfil institucional: credibilidade e informação.
+id: institutional
+priority: Credibilidade e informação
+direction: Hierarquia clara, conteúdo editorial e navegação previsível
+reference: null
+motion:
+  microinteractions: full
+  scroll: single-entry
+  autoplayVideo: hero-muted
+  parallax: none
+assets:
+  generatedPeople: forbidden
+  generatedPhotoreal: labeled
+providers:
+  structure: variety-allowed
+  conception: allowed
+gates:
+  Q07: required
+  Q11: required

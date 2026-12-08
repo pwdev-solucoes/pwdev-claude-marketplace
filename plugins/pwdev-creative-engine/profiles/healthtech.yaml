@@ -1,0 +1,19 @@
+# Perfil HealthTech: segurança da tarefa e privacidade.
+id: healthtech
+priority: Segurança da tarefa e privacidade
+direction: Estados inequívocos, dados sintéticos em testes, sem exposição de dados pessoais
+reference: references/perfis/healthtech.md
+motion:
+  microinteractions: feedback-only
+  scroll: none
+  autoplayVideo: none
+  parallax: none
+assets:
+  generatedPeople: forbidden
+  generatedPhotoreal: forbidden
+providers:
+  structure: consistency-first
+  conception: density-first
+gates:
+  Q07: profile-dependent
+  Q11: required

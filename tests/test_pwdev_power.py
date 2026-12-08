@@ -298,10 +298,11 @@ class TestStructure(unittest.TestCase):
         # hermes skills trust loads ./.agents/skills; a broken link there fails silently.
         link_root = ROOT / ".agents" / "skills"
         self.assertTrue(link_root.is_dir())
-        linked = {p.name for p in link_root.iterdir()}
+        # Other plugins link their skills here too; this test owns only the power ones.
+        linked = {p.name for p in link_root.iterdir() if p.name == "power" or p.name.startswith("power-")}
         self.assertEqual(linked, SKILL_NAMES)
-        for name in SKILL_NAMES:
-            self.assertTrue((link_root / name / "SKILL.md").is_file(), f"{name} symlink is broken")
+        for entry in link_root.iterdir():
+            self.assertTrue((entry / "SKILL.md").is_file(), f"{entry.name} symlink is broken")
 
 
 class TestManifests(unittest.TestCase):

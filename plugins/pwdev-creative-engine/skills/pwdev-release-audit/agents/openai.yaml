@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Release Audit"
+  short_description: "Consolidate the report and the release opinion"
+  default_prompt: "Use $pwdev-release-audit to write the QA report for this run."

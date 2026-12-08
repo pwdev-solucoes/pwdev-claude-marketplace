@@ -1,0 +1,19 @@
+# Perfil SaaS: demonstrar valor e produto.
+id: saas
+priority: Demonstrar valor e produto
+direction: UI real ou autorizada, fluxo de conversão, clareza de planos
+reference: null
+motion:
+  microinteractions: full
+  scroll: full
+  autoplayVideo: demo-muted
+  parallax: light
+assets:
+  generatedPeople: labeled
+  generatedPhotoreal: labeled
+providers:
+  structure: variety-allowed
+  conception: allowed
+gates:
+  Q07: required
+  Q11: required

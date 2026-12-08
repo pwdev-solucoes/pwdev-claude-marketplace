@@ -1,0 +1,30 @@
+{
+  "assets": [
+    {
+      "id": "home-hero",
+      "role": "hero",
+      "page": "home",
+      "source": "generated",
+      "size": "2048x1152",
+      "background": "opaque",
+      "subject": "Balcão de atendimento ao cidadão iluminado por luz natural, ilustração plana em tons de azul e areia, sem pessoas e sem texto",
+      "alt": "Ilustração de um balcão de atendimento iluminado"
+    },
+    {
+      "id": "og-padrao",
+      "role": "og-image",
+      "page": "todas",
+      "source": "code",
+      "status": "planned",
+      "alt": "Logotipo do órgão sobre fundo azul"
+    },
+    {
+      "id": "foto-sede",
+      "role": "photo",
+      "page": "sobre",
+      "source": "provided",
+      "license": "Foto do acervo do cliente, uso autorizado no site",
+      "alt": "Fachada da sede"
+    }
+  ]
+}
