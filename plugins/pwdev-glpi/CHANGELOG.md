@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 Versionamento: `major.minor.patch` do plugin (`.claude-plugin/plugin.json`),
 independente do versionamento do servidor MCP `@soarescbm/mcp-glpi`.
 
+## [1.4.0] — 2026-12-08
+
+### Alterado
+- Versão do plugin elevada para 1.4.0. Mesmo conteúdo da 1.3.0: MCP
+  `@soarescbm/mcp-glpi@0.5.0`, 21 tools, 2 prompts e 3 resources.
+
 ## [1.3.0] — 2026-12-08
 
 ### Adicionado
