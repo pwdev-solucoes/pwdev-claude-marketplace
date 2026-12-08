@@ -7,14 +7,14 @@ por runtime está em [`references/runtime.md`](./references/runtime.md).
 
 Plugin do Claude Code que gerencia o [GLPI](https://glpi-project.org/) 10.x e 11.x
 pelo [`@soarescbm/mcp-glpi`](https://github.com/soarescbm/mcp-glpi) — servidor
-MCP próprio (stdio, iniciado via `npx`) que expõe 20 tools, 2 prompts e
+MCP próprio (stdio, iniciado via `npx`) que expõe 21 tools, 2 prompts e
 3 resources pela API REST Legacy V1 do GLPI em `/apirest.php`.
 
 ## O que vem dentro
 
 | Peça | Função |
 |---|---|
-| MCP `glpi` | `npx -y @soarescbm/mcp-glpi@0.4.0` — CRUD de tickets + followups + solução/fechamento, upload e vínculo de documentos, validação de chamados, leitura de usuários, grupos, ativos (Computer/Monitor/Phone/NetworkEquipment), projetos e base de conhecimento |
+| MCP `glpi` | `npx -y @soarescbm/mcp-glpi@0.5.0` — CRUD de tickets + followups + solução/fechamento, upload, vínculo e download de documentos, validação de chamados, leitura de usuários, grupos, ativos (Computer/Monitor/Phone/NetworkEquipment), projetos e base de conhecimento |
 | Skill `glpi` | ITSM do dia a dia em conversa natural — mapa intenção→tool, regras ITIL (nunca setar priority, fechar só com solução aprovada, confirmar antes de mutação) |
 | `/pwdev-glpi:init` | Setup guiado: URL da API, PAT no Keychain do macOS, teste de conexão, contexto do projeto |
 | `/pwdev-glpi:status` | Diagnóstico: env vars, handshake REST, pacote npm, prova viva do MCP |
@@ -36,7 +36,7 @@ No Claude Code, rode `/pwdev-glpi:init`. Codex usa o manifesto portátil e `$glp
 Hermes usa a skill compartilhada e registra o MCP manualmente:
 
 ```sh
-hermes mcp add glpi -- npx -y @soarescbm/mcp-glpi@0.4.0
+hermes mcp add glpi -- npx -y @soarescbm/mcp-glpi@0.5.0
 ```
 
 Em qualquer runtime, forneça as variáveis documentadas e reinicie a sessão após
@@ -55,10 +55,7 @@ sem configuração (modo placeholder — tools listam mas falham ao invocar),
 então `/mcp` mostrando *connected* não prova o setup; `/pwdev-glpi:status`
 prova.
 
-A versão do npm é **pinada** (`@0.4.0`) por reprodutibilidade. Este branch do
-plugin depende da publicação futura de `@soarescbm/mcp-glpi@0.4.0`; a release
-está preparada apenas no branch irmão do MCP, portanto a inicialização via
-`npx` no registry não funcionará até uma publicação autorizada separadamente.
+A versão do npm é **pinada** (`@0.5.0`) por reprodutibilidade.
 
 ## Segurança do token
 
