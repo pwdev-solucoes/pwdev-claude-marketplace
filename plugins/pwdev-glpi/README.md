@@ -7,14 +7,14 @@ documented in [`references/runtime.md`](./references/runtime.md).
 
 Claude Code plugin that manages [GLPI](https://glpi-project.org/) 10.x and 11.x through
 [`@soarescbm/mcp-glpi`](https://github.com/soarescbm/mcp-glpi) — a purpose-built
-MCP server (stdio, spawned via `npx`) exposing 20 tools, 2 prompts and
+MCP server (stdio, spawned via `npx`) exposing 21 tools, 2 prompts and
 3 resources over the GLPI REST Legacy V1 API at `/apirest.php`.
 
 ## What's inside
 
 | Piece | Purpose |
 |---|---|
-| MCP `glpi` | `npx -y @soarescbm/mcp-glpi@0.4.0` — tickets CRUD + followups + solution/close, document upload & linking, ticket validations, read-only users, groups, assets (Computer/Monitor/Phone/NetworkEquipment), projects and knowledge base |
+| MCP `glpi` | `npx -y @soarescbm/mcp-glpi@0.5.0` — tickets CRUD + followups + solution/close, document upload, linking & download, ticket validations, read-only users, groups, assets (Computer/Monitor/Phone/NetworkEquipment), projects and knowledge base |
 | Skill `glpi` | Day-to-day ITSM in natural conversation — intent→tool map, ITIL rules (never set priority, close only with an approved solution text, confirm before mutate) |
 | `/pwdev-glpi:init` | Guided setup: API URL, PAT stored in the macOS Keychain, connection test, project context |
 | `/pwdev-glpi:status` | Diagnosis: env vars, REST handshake, npm package, live MCP probe |
@@ -35,7 +35,7 @@ For Claude Code, run `/pwdev-glpi:init`. Codex uses the portable manifest and
 `$glpi`; Hermes uses the shared skill and registers the MCP manually:
 
 ```sh
-hermes mcp add glpi -- npx -y @soarescbm/mcp-glpi@0.4.0
+hermes mcp add glpi -- npx -y @soarescbm/mcp-glpi@0.5.0
 ```
 
 In every runtime, provide the documented environment variables and restart the
@@ -53,10 +53,7 @@ Claude Code session** after setting them. Note: the server boots even without
 configuration (placeholder mode — tools list but fail on invoke), so
 `/mcp` showing *connected* does not prove the setup; `/pwdev-glpi:status` does.
 
-The npm version is **pinned** (`@0.4.0`) for reproducibility. This plugin branch
-depends on the future publication of `@soarescbm/mcp-glpi@0.4.0`; that release is
-currently prepared only in the sibling MCP branch, so registry-based `npx` startup
-will not work until a separately authorized publication occurs.
+The npm version is **pinned** (`@0.5.0`) for reproducibility.
 
 ## Token security
 

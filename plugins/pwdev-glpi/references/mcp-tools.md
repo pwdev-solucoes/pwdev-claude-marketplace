@@ -1,6 +1,6 @@
 # @soarescbm/mcp-glpi — mapa de tools, prompts e resources
 
-Servidor MCP próprio (stdio via npx), 20 tools + 2 prompts + 3 resources.
+Servidor MCP próprio (stdio via npx), 21 tools + 2 prompts + 3 resources.
 Nomes conforme o código do servidor — **confira a lista real via `/mcp` na
 primeira conexão** e ajuste este arquivo se divergir.
 
@@ -17,15 +17,18 @@ primeira conexão** e ajuste este arquivo se divergir.
 | `request_ticket_validation` | Abre solicitação de validação | Atribui `users_id_validate`; `status` nunca é enviado — GLPI assume waiting automaticamente |
 | `answer_ticket_validation` | Aprova/recusa validação pendente | `decision: 'approve'\|'refuse'` mapeado para os códigos do GLPI (3=aceito, 4=recusado); resposta do `PUT` vem como array `[{"<id>": true}]`, não é parseada — só a chamada resolvida conta como sucesso |
 
-## Anexos (upload + vínculo)
+## Anexos (upload, vínculo e download)
 
 | Tool | O que faz | Pegadinhas |
 |---|---|---|
 | `upload_document` | Envia arquivo local como `Document` (multipart `POST /Document`) | O manifest enviado ao GLPI só aceita `name` + `_filename` — incluir `items_id`/`itemtype` quebra o create silenciosamente (`HTTP 200` vazio, nada criado); `entities_id` opcional move o Document criado para a entidade do alvo antes de vincular |
 | `link_document` | Vincula Document a `Ticket`, `ITILFollowup` ou `TicketTask` via `POST /Document_Item/` | Erro de permissão ao vincular costuma ser Document e alvo em entidades diferentes — reenviar com `entities_id` correto e vincular de novo |
 
-Junto com `add_ticket_followup` (já existente), completa o fluxo de 3 passos
-"anexar arquivo a um chamado".
+| `download_document` | Baixa o arquivo de um Document (ids em `get_ticket` → `documents[]`) via `GET /Document/{id}` com `Accept: application/octet-stream`; grava em disco e devolve `{ id, name, original_filename, mime, size_bytes, sha1, sha1_matches, path }`, nunca os bytes | Grava só dentro de `GLPI_DOWNLOAD_DIR` (padrão `~/.cache/mcp-glpi/documents`); `output_dir` é subpasta **relativa** (absoluto, `..` e symlink para fora são recusados); não sobrescreve sem `overwrite: true`; Document só-link → `invalid_params`; exige READ em `document` na entidade. Leia o arquivo salvo com as ferramentas de arquivo |
+
+Junto com `add_ticket_followup` (já existente), `upload_document` e `link_document`
+completam o fluxo de 3 passos "anexar arquivo a um chamado"; `download_document`
+é o caminho inverso.
 
 ## Pessoas e grupos (leitura)
 

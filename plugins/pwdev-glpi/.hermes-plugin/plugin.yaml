@@ -1,5 +1,5 @@
 name: pwdev-glpi
-version: 1.2.0
+version: 1.3.0
 description: GLPI tickets and ITSM integration
 hooks:
   - pre_llm_call
