@@ -4,6 +4,22 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 Versionamento: `major.minor.patch` do plugin (`.claude-plugin/plugin.json`),
 independente do versionamento do servidor MCP `@soarescbm/mcp-glpi`.
 
+## [1.3.0] — 2026-12-08
+
+### Adicionado
+- Pin `@soarescbm/mcp-glpi@0.5.0` (publicado no npm), que acrescenta a tool
+  `download_document`: baixa anexos de chamados para um arquivo local e devolve
+  o caminho, tamanho, MIME e SHA-1 (conferido com o GLPI), nunca os bytes.
+  O servidor passa a expor 21 tools, 2 prompts e 3 resources.
+- `references/mcp-tools.md` e a skill `glpi` documentam a tool e suas
+  proteções: gravação só dentro de `GLPI_DOWNLOAD_DIR` (padrão
+  `~/.cache/mcp-glpi/documents`), `output_dir` relativo, sem sobrescrever sem
+  `overwrite: true`.
+
+### Alterado
+- README/README.pt-BR: removido o aviso de que a versão fixada ainda não estava
+  publicada no npm.
+
 ## [1.2.0] — 2026-09-12 (preparada, não publicada)
 
 ### Adicionado

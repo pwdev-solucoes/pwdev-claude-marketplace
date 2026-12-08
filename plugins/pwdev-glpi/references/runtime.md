@@ -20,7 +20,7 @@ O adaptador registra a skill `glpi`. O MCP é registrado manualmente, sem altera
 arquivos pessoais:
 
 ```sh
-hermes mcp add glpi -- npx -y @soarescbm/mcp-glpi@0.4.0
+hermes mcp add glpi -- npx -y @soarescbm/mcp-glpi@0.5.0
 ```
 
 Forneça as variáveis ao processo Hermes e valide chamando `search_tickets`.
@@ -28,5 +28,5 @@ Forneça as variáveis ao processo Hermes e valide chamando `search_tickets`.
 ## Contrato comum
 
 GLPI 10.x/11.x exige Legacy V1 habilitada e URL terminada em `/apirest.php`.
-O servidor mantém exatamente 20 tools, 2 prompts e 3 resources. Nunca imprima
+O servidor mantém exatamente 21 tools, 2 prompts e 3 resources. Nunca imprima
 PAT ou App-Token; use presença ou valor mascarado.

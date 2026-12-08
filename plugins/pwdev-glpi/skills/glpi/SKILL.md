@@ -23,6 +23,7 @@ setup ao usuário.
 | Acompanhar/comentar | `add_ticket_followup` |
 | Solucionar/fechar | `close_ticket` — exige texto de solução |
 | Anexar arquivo | `upload_document` + `link_document` |
+| Baixar anexo | `download_document` — grava em disco e devolve o caminho |
 | Validação | `request_ticket_validation` / `answer_ticket_validation` |
 | Pessoas e grupos | `search_users` / `get_user` · `search_groups` / `get_group` |
 | Ativos | `search_assets` / `get_asset` |
@@ -35,9 +36,9 @@ setup ao usuário.
 - Panorama: `summarize_tickets {filter?, limit?}`.
 - Contexto: `glpi://ticket/{id}`, `glpi://asset/{itemtype}/{id}` e `glpi://kb/{id}`.
 
-O servidor expõe exatamente 20 tools, 2 prompts e 3 resources. É compatível
+O servidor expõe exatamente 21 tools, 2 prompts e 3 resources. É compatível
 com GLPI 10.x e 11.x pela API REST Legacy V1 em `/apirest.php`, usando
-`@soarescbm/mcp-glpi@0.4.0`.
+`@soarescbm/mcp-glpi@0.5.0`.
 
 ## Regras ITSM
 
