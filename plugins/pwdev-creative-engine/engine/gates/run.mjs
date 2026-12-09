@@ -7,6 +7,7 @@ import { CliError, EXIT, assertValid, now, projectPaths, writeJson } from '../li
 import { lintManifest, loadManifest } from '../assets.mjs';
 import { importTool, launchChromium, resolveTool } from '../tools.mjs';
 import { commandGate, detectCommands } from './commands.mjs';
+import { READ_ONLY_MODES } from '../router.mjs';
 import { judgeContent, judgeImages, judgeLayout, judgeMotion, judgeSeo, probes } from './page-checks.mjs';
 
 export const GATES = Object.freeze([
@@ -51,6 +52,17 @@ export function checkBaseUrl(url, allowedHosts = []) {
     throw new CliError(`host ${host} fora da lista permitida; os gates rodam em servidor local ou em hosts de quality.allowedHosts`, EXIT.USAGE);
   }
   return parsed;
+}
+
+// A page is a path on the checked base: '//host', '/\\host' or a full URL would leave the allowed origin.
+export function pageUrl(baseUrl, path) {
+  const base = new URL(baseUrl);
+  if (typeof path !== 'string' || !path.startsWith('/') || /^\/[\/\\]/.test(path)) {
+    throw new CliError(`página inválida: ${path} (use um caminho que começa com uma única "/")`, EXIT.USAGE);
+  }
+  const url = new URL(path, base);
+  if (url.origin !== base.origin) throw new CliError(`a página ${path} sai do host verificado (${base.origin})`, EXIT.USAGE);
+  return url.href;
 }
 
 export function aggregate(results, selected) {
@@ -121,7 +133,7 @@ async function browserGates(ctx, wanted) {
   try {
     const axeSource = axe ? readFileSync(join(axe.dir, 'axe.min.js'), 'utf8') : null;
     for (const path of ctx.pages) {
-      const url = new URL(path, ctx.baseUrl).href;
+      const url = pageUrl(ctx.baseUrl, path);
       const name = slug(path);
       try {
         if (ids.includes('Q03')) {
@@ -222,7 +234,7 @@ async function lighthouseGate(ctx) {
       return { id: 'Q06', status: 'blocked', reason: error.message.split('\n')[0] };
     }
     try {
-      const url = new URL(path, ctx.baseUrl).href;
+      const url = pageUrl(ctx.baseUrl, path);
       const result = await run(url, { port, output: 'json', logLevel: 'error', onlyCategories: ['performance'] });
       const lhr = result.lhr;
       const score = Math.round((lhr.categories.performance.score ?? 0) * 100);
@@ -263,11 +275,13 @@ function parseManual(entries, dir) {
   return result;
 }
 
-export async function runGates({ dir, config, baseUrl, runId = null, only = null, manual = [], waiver = null, pages = null }) {
+export async function runGates({ dir, config, baseUrl, runId = null, only = null, manual = [], waiver = null, pages = null, allowCommands = false }) {
   const wanted = only ?? GATES.map((g) => g.id);
   for (const id of wanted) if (!GATES.some((g) => g.id === id)) throw new CliError(`gate desconhecido: ${id}`, EXIT.USAGE);
   const needsUrl = wanted.some((id) => ['browser', 'lighthouse'].includes(GATES.find((g) => g.id === id).kind));
   const base = needsUrl ? checkBaseUrl(baseUrl ?? '', config.quality.allowedHosts) : null;
+  const pageList = pages ?? config.quality.pages;
+  if (base) for (const path of pageList) pageUrl(base.href, path);
   const manualResults = parseManual(manual, dir);
   const paths = projectPaths(dir);
   const stamp = now().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
@@ -279,7 +293,7 @@ export async function runGates({ dir, config, baseUrl, runId = null, only = null
     dir,
     config,
     baseUrl: base?.href,
-    pages: pages ?? config.quality.pages,
+    pages: pageList,
     viewports: config.quality.viewports,
     evidenceDir,
     relative: (file) => relativePath(dir, file).split('\\').join('/'),
@@ -288,8 +302,12 @@ export async function runGates({ dir, config, baseUrl, runId = null, only = null
   const results = [];
   const commands = detectCommands(dir, config.quality.commands);
   const commandOptions = { dir, commands, timeoutSeconds: config.quality.commandTimeoutSeconds, evidenceDir, relative: ctx.relative };
-  if (wanted.includes('Q01')) results.push(commandGate('Q01', ['build', 'lint'], commandOptions));
-  if (wanted.includes('Q02')) results.push(commandGate('Q02', ['test', 'e2e'], commandOptions));
+  // Read-only modes (audit, study) may look at a project nobody here vouched for: its scripts and
+  // quality.commands run only after the person confirms.
+  const commandsHeld = READ_ONLY_MODES.includes(config.mode) && !allowCommands;
+  const held = (id) => ({ id, status: 'not_run', reason: `o modo ${config.mode} não executa comandos do projeto; revise os scripts e rode com --confirmar para executar build, lint e testes` });
+  if (wanted.includes('Q01')) results.push(commandsHeld ? held('Q01') : commandGate('Q01', ['build', 'lint'], commandOptions));
+  if (wanted.includes('Q02')) results.push(commandsHeld ? held('Q02') : commandGate('Q02', ['test', 'e2e'], commandOptions));
   results.push(...(await browserGates(ctx, wanted)));
   if (wanted.includes('Q06')) results.push(await lighthouseGate(ctx));
   for (const id of wanted.filter((x) => GATES.find((g) => g.id === x).kind === 'manual')) {

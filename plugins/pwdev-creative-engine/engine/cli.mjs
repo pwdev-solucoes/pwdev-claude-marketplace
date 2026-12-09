@@ -66,7 +66,7 @@ const HELP = `pwdev-creative ${VERSION}
   imagem registrar --ativo <id> --arquivo <png> [--qualidade rascunho|final]
   imagem escolher --ativo <id> --versao <arquivo>
   imagem conferir
-  gates rodar --url <http://localhost:porta> [--run <id>] [--somente Q03,Q04] [--paginas /,/servicos]
+  gates rodar --url <http://localhost:porta> [--run <id>] [--somente Q03,Q04] [--paginas /,/servicos] [--confirmar]
               [--manual Q05=passed:<evidência>] [--dispensar Q06 --justificativa '<texto>' --por <nome>]
   gates ferramentas [--instalar --confirmar]
 
@@ -251,6 +251,7 @@ async function dispatch({ positional, flags }) {
         const result = await runGates({
           dir, config, baseUrl: flags.url === true ? undefined : flags.url, runId: flags.run === true ? null : flags.run ?? null,
           only: list(flags.somente), pages: list(flags.paginas), manual: list(flags.manual) ?? [], waiver,
+          allowCommands: flags.confirmar === true,
         });
         const lines = result.report.gates.map((g) => `${g.status.padEnd(8)} ${g.id}${g.blocking ? '' : ' (não bloqueante)'}: ${g.reason ?? ''}`);
         lines.push('', `status: ${result.report.status} — ${result.file}`);

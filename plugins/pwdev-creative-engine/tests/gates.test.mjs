@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { aggregate, checkBaseUrl, exitCodeFor, isBlocking, runGates, AUTOMATIC } from '../engine/gates/run.mjs';
+import { aggregate, checkBaseUrl, exitCodeFor, isBlocking, pageUrl, runGates, AUTOMATIC } from '../engine/gates/run.mjs';
 import { detectCommands } from '../engine/gates/commands.mjs';
 import { judgeContent, judgeImages, judgeLayout, judgeMotion, judgeSeo } from '../engine/gates/page-checks.mjs';
 import { installTools, resolveTool } from '../engine/tools.mjs';
@@ -42,6 +42,29 @@ test('base URL: local hosts only, unless allowed; never metadata services', () =
   assert.throws(() => checkBaseUrl('http://169.254.169.254/latest', ['169.254.169.254']), /metadata/);
   assert.throws(() => checkBaseUrl('file:///etc/passwd'), /http ou https/);
   assert.throws(() => checkBaseUrl(''), /inválida/);
+});
+
+test('pages: only paths on the checked origin; //host, backslash and full URLs are refused', async () => {
+  assert.equal(pageUrl('http://localhost:5173/', '/servicos?x=1'), 'http://localhost:5173/servicos?x=1');
+  for (const bad of ['//evil.example/', '/\\evil.example/', 'http://evil.example/', 'servicos', '']) {
+    assert.throws(() => pageUrl('http://localhost:5173/', bad), (e) => e.code === 2, bad);
+  }
+  const dir = tempProject();
+  await assert.rejects(runGates({ dir, config: config(), baseUrl: 'http://localhost:5173', only: ['Q03'], pages: ['/', '//evil.example/'] }), /página inválida/);
+  assert.equal(existsSync(join(dir, '.pwdev', 'creative', 'qa')), false);
+});
+
+test('read-only modes hold the project commands until the person confirms', async () => {
+  const dir = tempProject();
+  const marker = join(dir, 'rodou.txt');
+  const cfg = config({ mode: 'audit', quality: { commands: { build: `node -e "require('fs').writeFileSync('${marker.replaceAll('\\', '/')}', 'x')"` } } });
+  const held = await runGates({ dir, config: cfg, only: ['Q01'] });
+  assert.equal(held.report.gates[0].status, 'not_run');
+  assert.match(held.report.gates[0].reason, /--confirmar/);
+  assert.equal(existsSync(marker), false);
+  const confirmed = await runGates({ dir, config: cfg, only: ['Q01'], allowCommands: true });
+  assert.equal(confirmed.report.gates[0].status, 'passed');
+  assert.equal(existsSync(marker), true);
 });
 
 test('judges: layout, SEO, content, images and motion rules', () => {

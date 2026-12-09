@@ -7,7 +7,7 @@ description: >
   decisão humana e registra a aprovação só quando a pessoa aprova. Não use para rodar gates
   (pwdev-visual-quality-gate) nem para publicar, que o plugin não faz.
 metadata:
-  version: 0.3.2
+  version: 0.3.3
 ---
 
 # Relatório e parecer de release

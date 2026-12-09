@@ -103,7 +103,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^/"
+            "pattern": "^/(?![/\\\\])"
           }
         },
         "commands": {

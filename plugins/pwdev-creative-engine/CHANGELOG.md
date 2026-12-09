@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.3 — 2026-12-08
+
+Correções de segurança apontadas pela revisão automática do commit da 0.3.2.
+
+- Referências de imagem: o link simbólico é resolvido antes de conferir se o arquivo está dentro do
+  projeto, e só PNG, JPEG ou WebP de até 50 MB (pela assinatura do arquivo, não pelo nome) são
+  copiados para a pasta do Codex. Antes, um link dentro do projeto podia entregar ao Codex um arquivo de
+  fora, como uma chave.
+- Gates: cada página de `quality.pages` ou `--paginas` precisa ser um caminho no host da `--url`.
+  `//host`, `/\host` e URLs completas são recusados (código 2) antes de abrir o navegador; o schema da
+  configuração também recusa. Antes, essas páginas saíam da lista de hosts permitidos.
+- Gates nos modos `audit` e `study`: Q01 e Q02 ficam `not_run` e só executam os scripts do projeto com
+  `gates rodar --confirmar`, porque o projeto avaliado pode não ser confiável.
+- Prompt do Codex: `subject` e `invariants` não aceitam `<<<` nem `>>>`, e as invariantes também vão
+  cercadas como dados.
+
 ## 0.3.2 — 2026-12-08
 
 Migração das aprovações de imagem da 0.3.0.

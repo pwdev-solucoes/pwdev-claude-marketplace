@@ -7,7 +7,7 @@ description: >
   aprovados e produz o rascunho de DESIGN.md e o protótipo dentro da política do perfil. Não use para
   tokens finais (pwdev-design-system) nem para imagens (pwdev-visual-assets).
 metadata:
-  version: 0.3.2
+  version: 0.3.3
 ---
 
 # Direção criativa e concepção

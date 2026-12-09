@@ -59,6 +59,13 @@ export function planAssets(manifest, planned) {
       const size = checkSize(asset.size);
       if (!size.ok) throw new CliError(`ativo ${asset.id}: ${size.reason}`, EXIT.USAGE);
       if (!asset.subject) throw new CliError(`ativo ${asset.id}: falta o assunto aprovado (subject)`, EXIT.USAGE);
+      for (const field of ['subject', 'invariants']) {
+        const value = asset[field];
+        if (value == null) continue;
+        if (typeof value !== 'string' || /<<<|>>>/.test(value)) {
+          throw new CliError(`ativo ${asset.id}: ${field} precisa ser texto sem os delimitadores <<< e >>>, que cercam os dados no prompt do Codex`, EXIT.USAGE);
+        }
+      }
     }
   }
   return next;

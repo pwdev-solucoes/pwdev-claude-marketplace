@@ -42,7 +42,9 @@ Exemplos: `1024x1024`, `1536x1024`, `1024x1536`, `2048x1152`, `3840x2160`.
 
 - Logotipo final (role `logo-concept` só gera rascunhos de conceito).
 - Ativo que não é `generated`, ou fora de um plano aprovado (código 3).
-- Referência fora da pasta do projeto ou alterada desde o plano.
+- Referência fora da pasta do projeto (inclusive por link simbólico), que não seja PNG, JPEG ou WebP de
+  até 50 MB, ou alterada desde o plano.
+- Assunto ou invariantes com `<<<` ou `>>>`, os delimitadores que cercam esses dados no prompt.
 
 ## Quando o hospedeiro é o próprio Codex
 
