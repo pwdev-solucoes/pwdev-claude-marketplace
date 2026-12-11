@@ -8,7 +8,7 @@ description: >
   provedor, atualiza o lock só com aprovação e escreve ADRs. Não use para executar uma etapa
   criativa (pwdev-creative-director).
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Governança de design e provedores

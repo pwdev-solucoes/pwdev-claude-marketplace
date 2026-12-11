@@ -7,7 +7,7 @@ description: >
   Mermaid e, no redesign ou na auditoria, inventaria rotas e componentes sem alterar nada. Não use
   para direção visual (pwdev-creative-direction) nem para implementar.
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Briefing, PRD e sitemap

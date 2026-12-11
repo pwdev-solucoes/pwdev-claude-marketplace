@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.4 — 2026-12-08
+
+Segunda rodada da revisão automática de segurança.
+
+- Q01 e Q02 não confiam mais no modo gravado no projeto, que o próprio projeto controla. Os comandos só
+  rodam depois de autorizados com `gates rodar --confirmar`, em qualquer modo. A autorização fica fora do
+  projeto (`~/.pwdev/creative/trusted-commands.json`, ou `PWDEV_CREATIVE_TRUST`), presa à impressão
+  digital dos comandos e dos scripts do `package.json`; qualquer mudança pede de novo. Sem registro, o
+  gate fica `not_run` e lista os comandos.
+- `subject` e `invariants` sem `<<<` e `>>>` agora valem no schema do manifesto (conferido a cada
+  leitura e gravação, inclusive de um manifesto editado à mão) e no `buildPrompt`, não só ao planejar.
+
 ## 0.3.3 — 2026-12-08
 
 Correções de segurança apontadas pela revisão automática do commit da 0.3.2.

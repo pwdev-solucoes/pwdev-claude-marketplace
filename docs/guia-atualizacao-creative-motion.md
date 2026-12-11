@@ -1,6 +1,6 @@
 # Guia de atualização — pwdev-creative-engine e pwdev-motion-engine
 
-Revisão de 2026-12-08 (atualizada na 0.3.3) na branch `soarescbm/pwdev-media`. O guia tem três partes:
+Revisão de 2026-12-08 (atualizada na 0.3.4) na branch `soarescbm/pwdev-media`. O guia tem três partes:
 
 1. como atualizar a instalação e os projetos que já usam os plugins;
 2. o que melhorar nas próximas versões, por prioridade;
@@ -8,7 +8,7 @@ Revisão de 2026-12-08 (atualizada na 0.3.3) na branch `soarescbm/pwdev-media`. 
 
 | Plugin | Versão nesta branch | Situação | Próxima versão sugerida |
 |---|---|---|---|
-| pwdev-creative-engine | 0.3.3 | Correções da revisão, mensagens de migração e correções de segurança aplicadas, suíte verde | 0.4.0 |
+| pwdev-creative-engine | 0.3.4 | Correções da revisão, mensagens de migração e correções de segurança aplicadas, suíte verde | 0.4.0 |
 | pwdev-motion-engine | 0.1.0 | Primeira versão empacotada e documentada | 0.2.0, antes do primeiro uso real |
 
 ---
@@ -46,7 +46,7 @@ Só o creative-engine tem adaptador Hermes. Para atualizá-lo, siga a seção He
 Atualizar o plugin não altera nada no projeto. A pasta `.pwdev/creative/` e a pasta `.motion/` ficam como
 estão; os passos abaixo dizem quando é preciso agir nelas.
 
-### 1.2 creative-engine 0.3.0 → 0.3.3 em projetos existentes
+### 1.2 creative-engine 0.3.0 → 0.3.4 em projetos existentes
 
 Nos comandos abaixo, `<plugin>` é a pasta do plugin instalado e o comando roda na pasta do projeto, ou com
 `--projeto <dir>`.
@@ -60,7 +60,7 @@ Nos comandos abaixo, `<plugin>` é a pasta do plugin instalado e o comando roda 
 | Referências precisam estar dentro do projeto pelo caminho real (sem link simbólico para fora) e ser PNG, JPEG ou WebP de até 50 MB | Um plano usa referência por link simbólico ou em outro formato | Copiar a imagem para dentro do projeto, ou convertê-la, e replanejar o ativo |
 | `subject` e `invariants` recusam `<<<` e `>>>` | Um plano usa esses caracteres | Reescrever o texto e replanejar |
 | Páginas dos gates precisam ser caminhos no host da `--url` | `quality.pages` ou `--paginas` tem `//host` ou URL completa | Trocar por caminhos como `/servicos` |
-| Nos modos `audit` e `study`, Q01 e Q02 ficam `not_run` | Você audita um projeto e quer rodar build e testes | Revisar os scripts e rodar `gates rodar --confirmar` |
+| Q01 e Q02 só rodam os comandos do projeto depois de autorizados (registro em `~/.pwdev/creative/trusted-commands.json`) | Todo projeto, na primeira execução dos gates e a cada mudança nos comandos ou nos scripts do `package.json` | Revisar os comandos listados no `reason` e rodar `gates rodar --confirmar` |
 | A cota esgotada só é acusada quando nenhuma imagem foi entregue | Ninguém precisa agir | — |
 | Uma página que não abre deixa os gates de navegador em `blocked`, e o `qa.json` é gravado | Automações tratavam o código 2 como falha de página | Ler o `qa.json` e o `reason` de cada gate |
 

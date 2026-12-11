@@ -1,7 +1,9 @@
 // Q01 (build, lint) and Q02 (tests): the project's own commands, with timeout and a log per command.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join } from 'node:path';
 
 const NPM_PLACEHOLDER = /no test specified/;
 
@@ -69,4 +71,48 @@ export function commandGate(id, kinds, { dir, commands, timeoutSeconds, evidence
       ? `${failed.map((r) => `${r.kind} ${r.timedOut ? 'passou do tempo' : `saiu com ${r.exitCode}`}`).join('; ')}${notes}`
       : `${present.join(' e ')} ok${notes}`,
   };
+}
+
+// ---------------------------------------------------------------- trust
+// Q01/Q02 run code the project ships, so the project cannot vouch for itself: neither its mode nor its
+// config decides. The person authorizes with `gates rodar --confirmar`, and the authorization is kept
+// outside the project, bound to the commands and to the package.json scripts. Any change to either asks
+// again. No record, unreadable record or different fingerprint: the commands do not run.
+
+export function trustFile() {
+  return process.env.PWDEV_CREATIVE_TRUST || join(homedir(), '.pwdev', 'creative', 'trusted-commands.json');
+}
+
+const sorted = (object) => Object.fromEntries(Object.entries(object ?? {}).sort(([a], [b]) => a.localeCompare(b)));
+
+export function commandsFingerprint(dir, commands) {
+  let scripts = {};
+  try {
+    scripts = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts ?? {};
+  } catch {
+    scripts = {};
+  }
+  return createHash('sha256').update(JSON.stringify({ commands: sorted(commands), scripts: sorted(scripts) })).digest('hex');
+}
+
+function readTrust(file) {
+  try {
+    const data = JSON.parse(readFileSync(file, 'utf8'));
+    return data && typeof data.projects === 'object' && data.projects ? data : { schemaVersion: 1, projects: {} };
+  } catch {
+    return { schemaVersion: 1, projects: {} };
+  }
+}
+
+export function isTrusted(dir, commands, file = trustFile()) {
+  return readTrust(file).projects[realpathSync(dir)]?.fingerprint === commandsFingerprint(dir, commands);
+}
+
+export function trustCommands(dir, commands, file = trustFile()) {
+  const data = readTrust(file);
+  data.projects[realpathSync(dir)] = { fingerprint: commandsFingerprint(dir, commands), commands: sorted(commands), at: new Date().toISOString() };
+  mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
+  const tmp = `${file}.${process.pid}.tmp`;
+  writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', { mode: 0o600 });
+  renameSync(tmp, file);
 }

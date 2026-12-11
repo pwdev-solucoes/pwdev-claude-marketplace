@@ -7,7 +7,7 @@ description: >
   componente e o mapeamento para a stack, reaproveitando o que o projeto já tem. Não use para direção
   criativa (pwdev-creative-direction) nem para implementar páginas (pwdev-vue-engineering).
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Design system

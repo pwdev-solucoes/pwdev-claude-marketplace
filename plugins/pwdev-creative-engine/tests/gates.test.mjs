@@ -54,17 +54,27 @@ test('pages: only paths on the checked origin; //host, backslash and full URLs a
   assert.equal(existsSync(join(dir, '.pwdev', 'creative', 'qa')), false);
 });
 
-test('read-only modes hold the project commands until the person confirms', async () => {
-  const dir = tempProject();
-  const marker = join(dir, 'rodou.txt');
-  const cfg = config({ mode: 'audit', quality: { commands: { build: `node -e "require('fs').writeFileSync('${marker.replaceAll('\\', '/')}', 'x')"` } } });
-  const held = await runGates({ dir, config: cfg, only: ['Q01'] });
-  assert.equal(held.report.gates[0].status, 'not_run');
-  assert.match(held.report.gates[0].reason, /--confirmar/);
-  assert.equal(existsSync(marker), false);
-  const confirmed = await runGates({ dir, config: cfg, only: ['Q01'], allowCommands: true });
-  assert.equal(confirmed.report.gates[0].status, 'passed');
-  assert.equal(existsSync(marker), true);
+test('project commands run only with an authorization kept outside the project', async () => {
+  for (const mode of ['create', 'audit']) {
+    const dir = tempProject();
+    const marker = join(dir, 'rodou.txt').replaceAll('\\', '/');
+    const build = `node -e "require('fs').appendFileSync('${marker}', 'x')"`;
+    const cfg = config({ mode, quality: { commands: { build } } });
+    const held = await runGates({ dir, config: cfg, only: ['Q01'] });
+    assert.equal(held.report.gates[0].status, 'not_run', mode);
+    assert.match(held.report.gates[0].reason, /não autorizados.*--confirmar/);
+    assert.equal(existsSync(marker), false, `${mode}: a project cannot vouch for itself`);
+
+    assert.equal((await runGates({ dir, config: cfg, only: ['Q01'], allowCommands: true })).report.gates[0].status, 'passed');
+    assert.equal((await runGates({ dir, config: cfg, only: ['Q01'] })).report.gates[0].status, 'passed', 'authorization is remembered');
+    assert.equal(readFileSync(marker, 'utf8'), 'xx');
+
+    const changed = config({ mode, quality: { commands: { build: build + ' && echo outro' } } });
+    assert.equal((await runGates({ dir, config: changed, only: ['Q01'] })).report.gates[0].status, 'not_run', 'a changed command asks again');
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ scripts: { prebuild: 'echo novo' } }));
+    assert.equal((await runGates({ dir, config: cfg, only: ['Q01'] })).report.gates[0].status, 'not_run', 'changed package.json scripts ask again');
+    assert.equal(readFileSync(marker, 'utf8'), 'xx');
+  }
 });
 
 test('judges: layout, SEO, content, images and motion rules', () => {
@@ -100,7 +110,7 @@ test('gates rodar: Q01/Q02 run the project commands; manual gates and waivers ar
   const dir = tempProject();
   writeFileSync(join(dir, 'evidencia.md'), 'teclado e leitor de tela ok');
   const cfg = config({ quality: { commands: { build: 'node -e "process.exit(0)"', lint: 'node -e "process.exit(3)"', test: 'node -e "console.log(42)"' } } });
-  const result = await runGates({ dir, config: cfg, only: ['Q01', 'Q02', 'Q05', 'Q12'], manual: ['Q05=passed:evidencia.md'] });
+  const result = await runGates({ dir, config: cfg, only: ['Q01', 'Q02', 'Q05', 'Q12'], manual: ['Q05=passed:evidencia.md'], allowCommands: true });
   const by = Object.fromEntries(result.report.gates.map((g) => [g.id, g]));
   assert.equal(by.Q01.status, 'failed');
   assert.match(by.Q01.reason, /lint saiu com 3/);

@@ -14,6 +14,12 @@ const ROLE_LABEL = { reference: 'reference', 'edit-target': 'edit target', inser
 const QUOTA_PATTERN = /usage limit|rate limit|quota|limite de uso/i;
 
 export function buildPrompt(asset, { quality, references = [] }) {
+  for (const field of ['subject', 'invariants']) {
+    const value = asset[field];
+    if (value != null && (typeof value !== 'string' || /<<<|>>>/.test(value))) {
+      throw new CliError(`ativo ${asset.id}: ${field} contém <<< ou >>>, os delimitadores dos dados no prompt`, EXIT.USAGE);
+    }
+  }
   const roles = references.length
     ? references.map((ref, index) => `Image ${index + 1} = ${ROLE_LABEL[ref.role]}.`).join(' ')
     : 'No input images.';

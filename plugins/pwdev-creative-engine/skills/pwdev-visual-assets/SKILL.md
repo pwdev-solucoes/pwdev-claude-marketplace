@@ -8,7 +8,7 @@ description: >
   deixa a pessoa escolher a variação e registra tudo no manifesto. Não use para animação ou vídeo
   (pwdev-motion-design) nem para ícones de interface, que vêm de biblioteca.
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Ativos visuais
