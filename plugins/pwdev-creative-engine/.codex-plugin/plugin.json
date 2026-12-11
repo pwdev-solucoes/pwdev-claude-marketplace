@@ -1,0 +1,47 @@
+{
+  "name": "pwdev-creative-engine",
+  "version": "0.3.3",
+  "description": "Creative direction and web engineering for Claude Code, Codex and Hermes Agent: briefing, PRD, direction, design system, visual assets generated through Codex (codex exec + $imagegen, gpt-image-2) with per-stage approval, motion budgets per profile, Vue/Laravel/Tailwind implementation and evidence-backed quality gates — institutional, GovTech, HealthTech, SaaS and landing-page profiles; 11 own skills, dependency-free Node CLI.",
+  "author": {
+    "name": "Paulo Soares",
+    "url": "https://github.com/soarescbm"
+  },
+  "homepage": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace",
+  "repository": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude-code",
+    "claude-plugin",
+    "codex",
+    "hermes",
+    "creative-direction",
+    "web-design",
+    "design-system",
+    "image-generation",
+    "motion",
+    "accessibility",
+    "quality-gates",
+    "vue",
+    "laravel",
+    "tailwind",
+    "pt-br",
+    "portable"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PWDEV Creative Engine",
+    "shortDescription": "Creative direction, Codex-generated assets and quality gates for websites",
+    "longDescription": "Turn a briefing into an authored, accessible and documented website: interview and PRD, reference study, creative direction, design system, visual assets generated with your Codex image tool after a per-stage approval, motion within the profile budget, implementation in the existing stack and quality gates that never report a missing result as passed.",
+    "developerName": "PWDEV Solucoes",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $pwdev-creative-director to start a create run for an institutional website.",
+      "Use $pwdev-visual-assets to plan and generate the hero image.",
+      "Use $pwdev-visual-quality-gate to validate the current run."
+    ]
+  }
+}

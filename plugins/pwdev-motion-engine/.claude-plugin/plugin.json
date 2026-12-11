@@ -1,0 +1,11 @@
+{
+  "name": "pwdev-motion-engine",
+  "version": "0.1.0",
+  "description": "Orquestra produções de motion design locais com storyboard, aprovações, Remotion e QA.",
+  "displayName": "PWDEV Motion Engine",
+  "author": {
+    "name": "PWDEV Solucoes",
+    "url": "https://github.com/pwdev-solucoes"
+  },
+  "license": "Apache-2.0"
+}

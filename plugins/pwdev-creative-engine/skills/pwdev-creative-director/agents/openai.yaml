@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Creative Director"
+  short_description: "Create, redesign, audit, study or polish a website end to end"
+  default_prompt: "Use $pwdev-creative-director to start a create run for an institutional website."

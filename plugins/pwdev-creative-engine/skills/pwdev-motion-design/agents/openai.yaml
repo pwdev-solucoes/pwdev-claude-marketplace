@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Motion Design"
+  short_description: "Motion tokens, runtime choice and support videos"
+  default_prompt: "Use $pwdev-motion-design to specify the section entrance animations."

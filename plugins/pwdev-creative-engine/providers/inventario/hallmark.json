@@ -1,0 +1,109 @@
+{
+  "previousRevision": null,
+  "inventory": {
+    "schemaVersion": 1,
+    "scannerVersion": 3,
+    "id": "hallmark",
+    "repository": "https://github.com/nutlope/hallmark",
+    "skillName": "hallmark",
+    "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "treeSha256": "6d5af9c18788ab6ee27d94731171ff8e13f96511e07f797cc26cc511ca6cf43a",
+    "commitDate": "2026-11-11T11:56:04+00:00",
+    "commitSubject": "ci: run every test file in one step",
+    "totals": {
+      "files": 860,
+      "bytes": 66060120,
+      "nonShipped": 36,
+      "symlinks": 0
+    },
+    "license": {
+      "file": "LICENSE",
+      "detected": "MIT",
+      "packageJson": "MIT",
+      "registry": "MIT"
+    },
+    "versions": {
+      "package.json": "2.0.0",
+      ".claude-plugin/plugin.json": "2.0.0"
+    },
+    "skills": [
+      {
+        "name": "hallmark",
+        "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+        "allowedTools": null,
+        "hookEvents": [],
+        "copies": 1,
+        "variants": 1,
+        "paths": [
+          "skills/hallmark/SKILL.md"
+        ]
+      }
+    ],
+    "commands": [],
+    "agents": [],
+    "hooks": [],
+    "lifecycleScripts": [],
+    "otherScripts": 1,
+    "dependencies": [],
+    "devDependencies": 0,
+    "executables": {
+      ".js": 26,
+      ".mjs": 10
+    },
+    "hosts": [
+      {
+        "host": "api.github.com",
+        "files": 1
+      },
+      {
+        "host": "api.together.xyz",
+        "files": 1
+      },
+      {
+        "host": "github.com",
+        "files": 1
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "files": 1
+      }
+    ],
+    "envVars": [
+      {
+        "name": "CHROME_PATH",
+        "files": 3,
+        "sensitive": false
+      },
+      {
+        "name": "HALLMARK_PUPPETEER",
+        "files": 3,
+        "sensitive": false
+      },
+      {
+        "name": "TOGETHER_API_KEY",
+        "files": 1,
+        "sensitive": true
+      }
+    ],
+    "telemetry": [
+      {
+        "term": "plausible",
+        "files": 1,
+        "examples": [
+          "skills/hallmark/scripts/sloplint.mjs"
+        ]
+      },
+      {
+        "term": "telemetry",
+        "files": 1,
+        "examples": [
+          "skills/hallmark/references/themes/index.json"
+        ]
+      }
+    ],
+    "agentConfig": [
+      "skills/hallmark/scripts/install-hook.mjs"
+    ],
+    "suspicious": []
+  }
+}

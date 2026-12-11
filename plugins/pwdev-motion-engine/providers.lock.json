@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "providers": [],
+  "externalDependencies": [
+    {
+      "id": "remotion",
+      "source": "https://github.com/remotion-dev/remotion",
+      "license": "https://www.remotion.dev/docs/terms",
+      "status": "local-dependency-requires-project-review"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "pwdev-creative-engine",
+  "version": "0.3.3",
+  "private": true,
+  "description": "PWDEV Creative Engine — runtime do plugin: configuração, roteador, estado, provedores e geração de imagens pelo Codex.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "pwdev-creative": "engine/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "provedores:novidades": "node engine/cli.mjs provedores novidades",
+    "provedores:atualizar": "node engine/cli.mjs provedores atualizar"
+  }
+}

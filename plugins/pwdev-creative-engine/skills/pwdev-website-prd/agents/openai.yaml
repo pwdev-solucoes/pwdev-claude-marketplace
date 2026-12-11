@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Website PRD"
+  short_description: "Briefing, PRD and sitemap with explicit gaps"
+  default_prompt: "Use $pwdev-website-prd to interview me and write the briefing and PRD."

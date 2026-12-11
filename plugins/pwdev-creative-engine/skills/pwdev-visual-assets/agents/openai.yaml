@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Visual Assets"
+  short_description: "Plan, approve and generate site images through Codex"
+  default_prompt: "Use $pwdev-visual-assets to plan the hero and Open Graph images."

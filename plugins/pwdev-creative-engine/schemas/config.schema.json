@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace/plugins/pwdev-creative-engine/schemas/config.schema.json",
+  "title": "PWDEV Creative Engine — configuração do projeto (.pwdev/creative.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profile",
+    "mode"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "profile": {
+      "enum": [
+        "institutional",
+        "govtech",
+        "healthtech",
+        "saas",
+        "landing-page"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "create",
+        "redesign",
+        "audit",
+        "study",
+        "polish"
+      ]
+    },
+    "stack": {
+      "type": "string",
+      "pattern": "^(auto|[a-z0-9][a-z0-9+.-]*)$"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "providers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structure": {
+          "enum": [
+            "hallmark",
+            "none"
+          ]
+        },
+        "conception": {
+          "enum": [
+            "taste",
+            "none"
+          ]
+        },
+        "critique": {
+          "enum": [
+            "impeccable",
+            "none"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxCorrectionCycles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "minimumScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "viewports": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 3840
+          }
+        },
+        "accessibility": {
+          "enum": [
+            "WCAG-2.2-AA"
+          ]
+        },
+        "lighthousePerformance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^/(?![/\\\\])"
+          }
+        },
+        "commands": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "test": {
+              "type": "string",
+              "minLength": 1
+            },
+            "e2e": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "commandTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 3600
+        },
+        "allowedHosts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "enum": [
+            "allowlist",
+            "none"
+          ]
+        },
+        "deployment": {
+          "const": false
+        },
+        "externalUploads": {
+          "type": "boolean"
+        },
+        "dependencyChanges": {
+          "enum": [
+            "approval-required",
+            "forbidden"
+          ]
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageEngine": {
+          "const": "codex-image"
+        },
+        "codexVersion": {
+          "type": "string",
+          "pattern": "^(latest|[0-9]+\\.[0-9]+\\.[0-9]+)$"
+        },
+        "draftVariations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "approval": {
+          "const": "per-stage"
+        },
+        "formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "avif",
+              "webp",
+              "png",
+              "jpeg"
+            ]
+          }
+        },
+        "widths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 3840
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runtime": {
+          "enum": [
+            "auto",
+            "css",
+            "motion-vue",
+            "gsap"
+          ]
+        },
+        "video": {
+          "enum": [
+            "hyperframes",
+            "remotion",
+            "none"
+          ]
+        },
+        "autoplayMaxSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        }
+      }
+    }
+  }
+}

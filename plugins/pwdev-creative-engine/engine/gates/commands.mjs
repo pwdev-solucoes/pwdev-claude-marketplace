@@ -1,0 +1,72 @@
+// Q01 (build, lint) and Q02 (tests): the project's own commands, with timeout and a log per command.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const NPM_PLACEHOLDER = /no test specified/;
+
+function packageManager(dir) {
+  if (existsSync(join(dir, 'pnpm-lock.yaml'))) return 'pnpm';
+  if (existsSync(join(dir, 'yarn.lock'))) return 'yarn';
+  if (existsSync(join(dir, 'bun.lockb')) || existsSync(join(dir, 'bun.lock'))) return 'bun';
+  return 'npm';
+}
+
+// Configured commands win; otherwise package.json scripts, then Laravel conventions.
+export function detectCommands(dir, configured = {}) {
+  const found = {};
+  let scripts = {};
+  try {
+    scripts = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts ?? {};
+  } catch {
+    scripts = {};
+  }
+  const pm = packageManager(dir);
+  const run = (name) => `${pm} run ${name}`;
+  if (scripts.build) found.build = run('build');
+  if (scripts.lint) found.lint = run('lint');
+  if (scripts.test && !NPM_PLACEHOLDER.test(scripts.test)) found.test = run('test');
+  for (const name of ['test:e2e', 'e2e']) if (scripts[name] && !found.e2e) found.e2e = run(name);
+  if (existsSync(join(dir, 'artisan'))) {
+    if (!found.test) found.test = 'php artisan test';
+    if (!found.lint && existsSync(join(dir, 'vendor', 'bin', 'pint'))) found.lint = 'vendor/bin/pint --test';
+  }
+  return { ...found, ...configured };
+}
+
+export function runCommand(command, { cwd, timeoutSeconds, logPath }) {
+  const started = Date.now();
+  const result = spawnSync(command, { cwd, shell: true, encoding: 'utf8', timeout: timeoutSeconds * 1000, maxBuffer: 64 * 1024 * 1024, env: { ...process.env, CI: process.env.CI ?? '1' } });
+  const timedOut = result.error?.code === 'ETIMEDOUT' || result.signal === 'SIGTERM';
+  const log = [
+    `$ ${command}`,
+    `# cwd: ${cwd}`,
+    `# exit: ${result.status ?? 'none'}${timedOut ? ` (timeout de ${timeoutSeconds} s)` : ''}`,
+    `# duração: ${Date.now() - started} ms`,
+    '',
+    result.stdout ?? '',
+    result.stderr ?? '',
+  ].join('\n');
+  writeFileSync(logPath, log);
+  return { command, exitCode: result.status, timedOut, ok: result.status === 0 && !timedOut };
+}
+
+// Runs the given kinds (e.g. ['build', 'lint']) and folds them into one gate result.
+export function commandGate(id, kinds, { dir, commands, timeoutSeconds, evidenceDir, relative }) {
+  const present = kinds.filter((kind) => commands[kind]);
+  if (present.length === 0) {
+    return { id, status: 'not_run', reason: `nenhum comando de ${kinds.join(' ou ')} encontrado; configure quality.commands em .pwdev/creative.yaml` };
+  }
+  const runs = present.map((kind) => ({ kind, ...runCommand(commands[kind], { cwd: dir, timeoutSeconds, logPath: join(evidenceDir, `${id.toLowerCase()}-${kind}.log`) }) }));
+  const failed = runs.filter((r) => !r.ok);
+  const missing = kinds.filter((kind) => !commands[kind]);
+  const notes = missing.length ? `; sem comando de ${missing.join(', ')}` : '';
+  return {
+    id,
+    status: failed.length ? 'failed' : 'passed',
+    evidence: relative(join(evidenceDir, `${id.toLowerCase()}-${present[0]}.log`)),
+    reason: failed.length
+      ? `${failed.map((r) => `${r.kind} ${r.timedOut ? 'passou do tempo' : `saiu com ${r.exitCode}`}`).join('; ')}${notes}`
+      : `${present.join(' e ')} ok${notes}`,
+  };
+}

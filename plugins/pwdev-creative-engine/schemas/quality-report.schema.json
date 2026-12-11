@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace/plugins/pwdev-creative-engine/schemas/quality-report.schema.json",
+  "title": "PWDEV Creative Engine — relatório de quality gates (qa.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "status", "gates", "score", "releaseApproved"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string" },
+    "status": { "enum": ["passed", "failed", "blocked", "not_run"] },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^Q(0[1-9]|1[0-4])$" },
+          "status": { "enum": ["passed", "failed", "blocked", "not_run", "waived"] },
+          "blocking": { "type": "boolean" },
+          "evidence": { "type": "string" },
+          "reason": { "type": "string" },
+          "waiver": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["approvedBy", "at", "justification"],
+            "properties": {
+              "approvedBy": { "type": "string", "minLength": 1 },
+              "at": { "type": "string" },
+              "justification": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    },
+    "score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "releaseApproved": { "type": "boolean" }
+  }
+}

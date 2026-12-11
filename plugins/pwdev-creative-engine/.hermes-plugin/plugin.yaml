@@ -1,0 +1,6 @@
+name: pwdev-creative-engine
+version: 0.3.3
+description: PWDEV Creative Engine — creative direction and web engineering with Codex-generated assets, motion budgets and quality gates (Claude Code, Codex, Hermes Agent); this manifest is the Hermes entry point
+author: Paulo Soares
+provides_hooks:
+  - pre_llm_call

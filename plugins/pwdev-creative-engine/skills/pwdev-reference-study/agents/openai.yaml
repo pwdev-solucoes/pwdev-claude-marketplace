@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWDEV Reference Study"
+  short_description: "Extract principles from authorized reference sites"
+  default_prompt: "Use $pwdev-reference-study to study these three reference sites."

@@ -1,0 +1,19 @@
+# Perfil landing page: mensagem e conversão.
+id: landing-page
+priority: Mensagem e conversão
+direction: CTA contextual, conteúdo verificável, desempenho móvel
+reference: null
+motion:
+  microinteractions: full
+  scroll: full
+  autoplayVideo: full-muted
+  parallax: full
+assets:
+  generatedPeople: labeled
+  generatedPhotoreal: labeled
+providers:
+  structure: variety-allowed
+  conception: allowed
+gates:
+  Q07: required
+  Q11: profile-dependent

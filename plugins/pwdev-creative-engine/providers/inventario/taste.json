@@ -1,0 +1,210 @@
+{
+  "previousRevision": null,
+  "inventory": {
+    "schemaVersion": 1,
+    "scannerVersion": 3,
+    "id": "taste",
+    "repository": "https://github.com/Leonxlnx/taste-skill",
+    "skillName": "design-taste-frontend",
+    "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "treeSha256": "7edb850a79510b4ee37fad4868f29ba7e5dccfc508550b729129bb6d1d20912d",
+    "commitDate": "2026-11-27T00:58:09+01:00",
+    "commitSubject": "Merge pull request #227 from Leonxlnx/cursor/brandpush-sponsor-readme-ab27",
+    "totals": {
+      "files": 1665,
+      "bytes": 37309077,
+      "nonShipped": 937,
+      "symlinks": 0
+    },
+    "license": {
+      "file": "LICENSE",
+      "detected": "MIT",
+      "packageJson": null,
+      "registry": "unknown"
+    },
+    "versions": {
+      ".codex-plugin/plugin.json": "2.5.1"
+    },
+    "skills": [
+      {
+        "name": "design-taste-frontend",
+        "description": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
+        "allowedTools": null,
+        "hookEvents": [
+          "Stop"
+        ],
+        "copies": 1,
+        "variants": 1,
+        "paths": [
+          "skills/taste-skill/SKILL.md"
+        ]
+      }
+    ],
+    "commands": [],
+    "agents": [],
+    "hooks": [
+      {
+        "events": [
+          "Stop"
+        ],
+        "frontmatter": true,
+        "copies": 1,
+        "paths": [
+          "skills/taste-skill/SKILL.md"
+        ]
+      }
+    ],
+    "lifecycleScripts": [],
+    "otherScripts": 0,
+    "dependencies": [],
+    "devDependencies": 0,
+    "executables": {
+      ".js": 133,
+      ".mjs": 20,
+      ".sh": 1
+    },
+    "hosts": [
+      {
+        "host": "unsplash.com",
+        "files": 4
+      },
+      {
+        "host": "creativecommons.org",
+        "files": 3
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "files": 3
+      },
+      {
+        "host": "commons.wikimedia.org",
+        "files": 2
+      },
+      {
+        "host": "github.com",
+        "files": 2
+      },
+      {
+        "host": "picsum.photos",
+        "files": 2
+      },
+      {
+        "host": "cdn.jsdelivr.net",
+        "files": 1
+      },
+      {
+        "host": "fonts.googleapis.com",
+        "files": 1
+      },
+      {
+        "host": "fonts.gstatic.com",
+        "files": 1
+      },
+      {
+        "host": "overpass-api.de",
+        "files": 1
+      },
+      {
+        "host": "overpass.kumi.systems",
+        "files": 1
+      }
+    ],
+    "envVars": [
+      {
+        "name": "CC_BUSY_EDGE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "CC_BUSY_RNG",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "CC_DEBUG_BUSY",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "CC_TIMING",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "CHROME",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "CHROME_PATH",
+        "files": 9,
+        "sensitive": false
+      },
+      {
+        "name": "HOME",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "LOCALAPPDATA",
+        "files": 3,
+        "sensitive": false
+      },
+      {
+        "name": "PROGRAMFILES",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "TASTE_SKILL_ICON_CACHE",
+        "files": 1,
+        "sensitive": false
+      },
+      {
+        "name": "TASTE_SKILL_RECENT",
+        "files": 2,
+        "sensitive": false
+      },
+      {
+        "name": "TASTE_SKILL_TMP",
+        "files": 11,
+        "sensitive": false
+      },
+      {
+        "name": "USERPROFILE",
+        "files": 1,
+        "sensitive": false
+      }
+    ],
+    "telemetry": [
+      {
+        "term": "amplitude",
+        "files": 5,
+        "examples": [
+          "skills/taste-skill/assets/components/fx-map/component.js",
+          "skills/taste-skill/assets/effects/dot-terrain/effect.js",
+          "skills/taste-skill/assets/effects/index.json"
+        ]
+      },
+      {
+        "term": "analytics",
+        "files": 4,
+        "examples": [
+          "skills/taste-skill/assets/icons/index.json",
+          "skills/taste-skill/assets/ui/index.json",
+          "skills/taste-skill/assets/ui/stat/meta.json"
+        ]
+      },
+      {
+        "term": "sentry",
+        "files": 2,
+        "examples": [
+          "skills/taste-skill/assets/diagrams/presets.json",
+          "skills/taste-skill/scripts/icons.mjs"
+        ]
+      }
+    ],
+    "agentConfig": [],
+    "suspicious": []
+  }
+}

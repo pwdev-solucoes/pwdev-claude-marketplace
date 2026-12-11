@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace/plugins/pwdev-creative-engine/schemas/asset-manifest.schema.json",
+  "title": "PWDEV Creative Engine — manifesto de ativos (.pwdev/creative/assets/manifest.json)",
+  "description": "Regras que dependem de outro campo (licença obrigatória para provided/stock, aiGenerated para generated) são conferidas pelo motor em assets.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "approvals", "assets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "by", "at", "assetIds"],
+        "properties": {
+          "stage": { "enum": ["assets", "polish", "redesign"] },
+          "by": { "type": "string", "minLength": 1 },
+          "at": { "type": "string" },
+          "assetIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/assetId" } },
+          "fingerprints": {
+            "description": "SHA-256 do plano de cada ativo no momento da aprovação; um replanejamento que muda o ativo anula a aprovação.",
+            "type": "object",
+            "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          }
+        }
+      }
+    },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } }
+  },
+  "$defs": {
+    "assetId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "source", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/assetId" },
+        "role": { "enum": ["hero", "illustration", "texture", "og-image", "background", "photo", "logo-concept", "other"] },
+        "page": { "type": "string" },
+        "source": { "enum": ["provided", "stock", "code", "generated"] },
+        "status": { "enum": ["planned", "drafted", "chosen", "final", "rejected"] },
+        "size": { "type": "string", "pattern": "^[0-9]{2,4}x[0-9]{2,4}$" },
+        "background": { "enum": ["opaque", "transparent"] },
+        "subject": { "type": "string" },
+        "invariants": { "type": "string" },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "role"],
+            "properties": {
+              "file": { "type": "string" },
+              "role": { "enum": ["reference", "edit-target", "insert"] },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        },
+        "sourceUrl": { "type": "string" },
+        "license": { "type": "string" },
+        "alt": { "type": "string" },
+        "aiGenerated": { "type": "boolean" },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "quality", "variation", "sha256", "width", "height", "createdAt"],
+            "properties": {
+              "file": { "type": "string" },
+              "quality": { "enum": ["draft", "final"] },
+              "variation": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "createdAt": { "type": "string" },
+              "recovered": { "type": "boolean" },
+              "revisedPrompt": { "type": ["string", "null"] },
+              "codexVersion": { "type": ["string", "null"] },
+              "durationMs": { "type": "integer", "minimum": 0 },
+              "host": { "enum": ["codex-exec", "codex-host"] }
+            }
+          }
+        },
+        "chosen": { "type": ["string", "null"] },
+        "variants": { "type": "array", "items": { "type": "string" } },
+        "usedIn": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

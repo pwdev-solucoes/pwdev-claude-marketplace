@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pwdev-solucoes/pwdev-claude-marketplace/plugins/pwdev-creative-engine/schemas/run-state.schema.json",
+  "title": "PWDEV Creative Engine — estado de uma execução (.pwdev/creative/runs/<run-id>/state.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "mode", "profile", "status", "stage", "correctionCycles", "createdAt", "updatedAt", "history"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string", "pattern": "^run-[0-9]{14}-[0-9a-f]{4}$" },
+    "mode": { "enum": ["create", "redesign", "audit", "study", "polish"] },
+    "profile": { "enum": ["institutional", "govtech", "healthtech", "saas", "landing-page"] },
+    "status": { "$ref": "#/$defs/status" },
+    "stage": { "type": ["string", "null"] },
+    "resumeTo": { "anyOf": [{ "$ref": "#/$defs/status" }, { "type": "null" }] },
+    "correctionCycles": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "environment": { "type": "object" },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "from", "to"],
+        "properties": {
+          "at": { "type": "string" },
+          "from": { "anyOf": [{ "$ref": "#/$defs/status" }, { "type": "null" }] },
+          "to": { "$ref": "#/$defs/status" },
+          "stage": { "type": ["string", "null"] },
+          "skill": { "type": ["string", "null"] },
+          "provider": { "type": ["string", "null"] },
+          "providerVersion": { "type": ["string", "null"] },
+          "input": { "type": ["string", "null"] },
+          "output": { "type": ["string", "null"] },
+          "decision": { "type": ["string", "null"] },
+          "tool": { "type": ["string", "null"] },
+          "exitCode": { "type": ["integer", "null"] },
+          "note": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "initialized", "discovery", "researched", "directed", "planned", "implemented",
+        "validating", "ready_for_review", "approved", "blocked", "failed", "cancelled"
+      ]
+    }
+  }
+}
