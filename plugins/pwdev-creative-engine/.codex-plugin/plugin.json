@@ -1,6 +1,6 @@
 {
   "name": "pwdev-creative-engine",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Creative direction and web engineering for Claude Code, Codex and Hermes Agent: briefing, PRD, direction, design system, visual assets generated through Codex (codex exec + $imagegen, gpt-image-2) with per-stage approval, motion budgets per profile, Vue/Laravel/Tailwind implementation and evidence-backed quality gates — institutional, GovTech, HealthTech, SaaS and landing-page profiles; 11 own skills, dependency-free Node CLI.",
   "author": {
     "name": "Paulo Soares",

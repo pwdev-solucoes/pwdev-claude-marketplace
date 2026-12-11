@@ -7,7 +7,7 @@ description: >
   evidências e escreve qa.json sem nunca transformar resultado ausente em aprovação. Não use para
   corrigir (pwdev-vue-engineering) nem para dar o parecer de release (pwdev-release-audit).
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Quality gates
@@ -65,8 +65,10 @@ pwdev-creative gates rodar --url http://localhost:5173 --run <run-id>
 
 - Páginas: `quality.pages` da configuração, ou `--paginas /,/servicos`. Cada página é um caminho no
   host da `--url`; `//host` ou uma URL completa são recusados.
-- Nos modos `audit` e `study`, Q01 e Q02 ficam `not_run`: os scripts do projeto só rodam depois que a
-  pessoa os revisa e autoriza, com `--confirmar`.
+- Q01 e Q02 executam código do projeto. Na primeira vez, eles ficam `not_run` e a saída lista os
+  comandos: mostre-os à pessoa e, só com o "sim" dela, rode de novo com `--confirmar`. A autorização
+  fica em `~/.pwdev/creative/trusted-commands.json` e vale até os comandos ou os scripts do
+  `package.json` mudarem.
 - Subconjunto: `--somente Q01,Q03,Q04` (útil para CI e para conferir uma correção).
 - Gates manuais (Q05, Q08, Q09, Q11, Q12): faça a revisão, escreva a evidência num arquivo e registre
   com `--manual Q05=passed:<arquivo>` (ou `failed`). Q12 usa a rubrica 0–3 inadequado, 4–6 parcial,

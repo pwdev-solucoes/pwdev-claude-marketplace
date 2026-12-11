@@ -7,7 +7,7 @@ description: >
   escreve a especificação dentro do orçamento do perfil e produz vídeos de apoio com HyperFrames. Não
   use para imagens estáticas (pwdev-visual-assets) nem para editar vídeo gravado.
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Motion design

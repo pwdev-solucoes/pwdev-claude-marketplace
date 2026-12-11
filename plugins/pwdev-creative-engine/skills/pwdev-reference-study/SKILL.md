@@ -7,7 +7,7 @@ description: >
   fontes, sem copiar layouts, marcas ou imagens. Não altera código. Não use para auditar o site do
   próprio projeto (modo audit do pwdev-creative-director).
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Estudo de referências

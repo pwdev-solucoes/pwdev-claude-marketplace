@@ -11,6 +11,9 @@ export const FAKE_CODEX = join(binDir, 'codex');
 writeFileSync(FAKE_CODEX, `#!/bin/sh\nexec "${process.execPath}" "${FAKE_CODEX_SCRIPT}" "$@"\n`);
 chmodSync(FAKE_CODEX, 0o755);
 
+// Command authorizations go to a throwaway file, never to the person's ~/.pwdev.
+process.env.PWDEV_CREATIVE_TRUST = join(mkdtempSync(join(tmpdir(), 'pwdev-creative-trust-')), 'trusted-commands.json');
+
 export function tempProject(config = null) {
   const dir = mkdtempSync(join(tmpdir(), 'pwdev-creative-test-'));
   if (config !== null) {

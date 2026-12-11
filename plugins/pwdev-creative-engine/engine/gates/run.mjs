@@ -6,8 +6,7 @@ import { join, relative as relativePath, resolve } from 'node:path';
 import { CliError, EXIT, assertValid, now, projectPaths, writeJson } from '../lib/core.mjs';
 import { lintManifest, loadManifest } from '../assets.mjs';
 import { importTool, launchChromium, resolveTool } from '../tools.mjs';
-import { commandGate, detectCommands } from './commands.mjs';
-import { READ_ONLY_MODES } from '../router.mjs';
+import { commandGate, detectCommands, isTrusted, trustCommands } from './commands.mjs';
 import { judgeContent, judgeImages, judgeLayout, judgeMotion, judgeSeo, probes } from './page-checks.mjs';
 
 export const GATES = Object.freeze([
@@ -302,10 +301,14 @@ export async function runGates({ dir, config, baseUrl, runId = null, only = null
   const results = [];
   const commands = detectCommands(dir, config.quality.commands);
   const commandOptions = { dir, commands, timeoutSeconds: config.quality.commandTimeoutSeconds, evidenceDir, relative: ctx.relative };
-  // Read-only modes (audit, study) may look at a project nobody here vouched for: its scripts and
-  // quality.commands run only after the person confirms.
-  const commandsHeld = READ_ONLY_MODES.includes(config.mode) && !allowCommands;
-  const held = (id) => ({ id, status: 'not_run', reason: `o modo ${config.mode} não executa comandos do projeto; revise os scripts e rode com --confirmar para executar build, lint e testes` });
+  // The project's commands run only with an authorization recorded outside the project (see commands.mjs).
+  let commandsHeld = false;
+  if ((wanted.includes('Q01') || wanted.includes('Q02')) && Object.keys(commands).length) {
+    if (allowCommands) trustCommands(dir, commands);
+    commandsHeld = !isTrusted(dir, commands);
+  }
+  const listed = Object.entries(commands).map(([kind, command]) => `${kind}: ${command}`).join('; ');
+  const held = (id) => ({ id, status: 'not_run', reason: `comandos do projeto ainda não autorizados nesta máquina (${listed}); revise-os com a pessoa e rode com --confirmar. A autorização vale até os comandos ou os scripts do package.json mudarem` });
   if (wanted.includes('Q01')) results.push(commandsHeld ? held('Q01') : commandGate('Q01', ['build', 'lint'], commandOptions));
   if (wanted.includes('Q02')) results.push(commandsHeld ? held('Q02') : commandGate('Q02', ['test', 'e2e'], commandOptions));
   results.push(...(await browserGates(ctx, wanted)));

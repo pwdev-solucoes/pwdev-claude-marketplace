@@ -7,7 +7,7 @@ description: >
   testes, lint e build, dentro do escopo autorizado e do limite de ciclos de correção. Não use para
   decidir direção ou tokens (pwdev-creative-direction, pwdev-design-system).
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Engenharia

@@ -85,7 +85,9 @@ node <plugin>/engine/cli.mjs gates ferramentas --instalar --confirmar # só com 
 node <plugin>/engine/cli.mjs gates rodar --url http://localhost:5173
 ```
 
-Q01 e Q02 rodam os comandos do projeto (nos modos `audit` e `study`, só com `--confirmar`); Q03, Q04, Q06, Q07, Q10, Q13 e Q14 abrem cada página no
+Q01 e Q02 rodam os comandos do projeto depois de autorizados com `--confirmar` (a autorização fica fora do
+projeto, em `~/.pwdev/creative/trusted-commands.json`, e cai quando os comandos ou os scripts do
+`package.json` mudam); Q03, Q04, Q06, Q07, Q10, Q13 e Q14 abrem cada página no
 Chromium (Playwright, axe-core e Lighthouse); Q05, Q08, Q09, Q11 e Q12 são registrados com evidência
 (`--manual`). O resultado vai para `qa.json` com as evidências ao lado. As páginas são caminhos no host
 da `--url`; uma página que aponta para outro host é recusada.
@@ -234,7 +236,7 @@ cron, toda segunda às 8h:
 
 Quando aparecer novidade, rode `provedores atualizar`, revise o inventário e decida.
 
-## Estado desta versão (0.3.3)
+## Estado desta versão (0.3.4)
 
 Pronto: configuração e perfis, roteador e precedência, estado da execução, provedores, motor de
 imagem pelo Codex, 11 skills, adaptadores para os três agentes, os gates automáticos e a atualização

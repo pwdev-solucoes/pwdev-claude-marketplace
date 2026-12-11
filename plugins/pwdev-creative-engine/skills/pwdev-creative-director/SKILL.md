@@ -8,7 +8,7 @@ description: >
   e para nas aprovações. Não use para uma etapa isolada já em andamento (chame a skill da etapa) nem
   para publicar ou fazer deploy, que o plugin não faz.
 metadata:
-  version: 0.3.3
+  version: 0.3.4
 ---
 
 # Creative Director
